@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#c8102e">
+<link rel="icon" type="image/png" href="img/ikona.png">
+<link rel="apple-touch-icon" href="img/ikona.png">
+<title>SitoVIN – porudžbine</title>
+<script>{const d=document.documentElement;try{const t=localStorage.getItem("sitovin-tema");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}}</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f4f5,#151618);--card:light-dark(#ffffff,#222428);--ink:light-dark(#1f2226,#f2f2f3);--mut:light-dark(#4b4f56,#c3c5ca);
+--red:#c8102e;--red2:light-dark(#a50d26,#ff8a99);--line:light-dark(#e0e0e3,#3a3c41);--sel:light-dark(#fdecee,#3a2227)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Segoe UI Black","Arial Black",sans-serif;font-weight:900;line-height:1.1;margin:0 0 .4em}
+h1{font-size:28px}h2{font-size:24px}h3{font-size:17px;margin-top:22px}
+a{color:var(--red2)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:6px;border:2px solid transparent;background:var(--red);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.del{background:transparent;color:var(--red2);border-color:currentColor}
+.btn:hover{filter:brightness(1.08)}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid light-dark(#9b9ea4,#5d6066);border-radius:6px;background:var(--card)}
+label{font-weight:700;display:block;margin:12px 0 4px}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+header .in{max-width:1300px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font:900 22px "Segoe UI Black","Arial Black",sans-serif;text-decoration:none;color:var(--ink)}
+.logo b{color:var(--red)}
+.logo small{font:600 15px system-ui,sans-serif;color:var(--mut);margin-left:8px}
+.sp{flex:1}
+.thm{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.thm svg{grid-area:1/1}.thm .sun{display:none}.dark-on .thm .sun{display:block}.dark-on .thm .moon{display:none}
+main{max-width:1300px;margin:0 auto;padding:24px 20px 60px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+#login{max-width:440px;margin:40px auto}
+.err{color:var(--red2);font-weight:600;margin:10px 0 0}
+.note{background:var(--sel);border-left:5px solid var(--red);padding:14px 16px;border-radius:0 8px 8px 0;margin-top:20px;font-size:15px}
+.demo{background:light-dark(#fff4d6,#3a321b);border:1px solid light-dark(#e3c15c,#7a6522);padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:15px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.stats button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.stats button[aria-pressed=true]{border-color:var(--red);background:var(--sel)}
+.stats b{font-size:18px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tools input{flex:1 1 240px;width:auto}
+.tools small{color:var(--mut)}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#list button{width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:8px;padding:12px 14px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+#list button[aria-current=true]{background:var(--sel);border-color:var(--red)}
+#list .nm{font-weight:700}
+#list .mt{color:var(--mut);font-size:14px;grid-column:1/-1}
+.bdg{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--c);color:#fff;font-size:13px;font-weight:700;white-space:nowrap;align-self:start}
+.late{color:var(--red2);font-weight:700}
+.empty{color:var(--mut);padding:30px;text-align:center;background:var(--card);border-radius:8px;border:1px dashed var(--line)}
+#det{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0}
+dt{color:var(--mut)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-weight:700}
+.sw{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-3px;margin-right:6px;box-shadow:inset 0 0 0 1px #0005}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.side{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
+.side img,.side svg{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;border-radius:6px;background:light-dark(#fff,#2c2e32)}
+.side p{margin:8px 0 0;font-size:15px}
+.back{display:none}
+@media(max-width:900px){.lay{grid-template-columns:1fr}#det{position:static;max-height:none}.back{display:inline-flex}.lay.open #lw{display:none}.lay:not(.open) #det{display:none}}
+@media(max-width:520px){.sides{grid-template-columns:1fr}.logo small{display:none}}
+dialog{border:0;border-radius:12px;padding:24px;max-width:min(92vw,440px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#000a}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:8px;font-weight:600;z-index:20}
+.toast:empty{display:none}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tabs button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.site{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.site h2{margin-bottom:4px}
+.hint{color:var(--mut);font-size:14px;margin:4px 0 0}
+.gl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.gl li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
+.gl img{width:96px;height:96px;object-fit:cover;border-radius:6px;background:var(--card)}
+.gl label{margin:0 0 4px;font-size:14px}
+.gl .row{margin-top:8px}
+.gl .btn{min-height:40px;padding:6px 12px}
+.add{margin-top:18px;border:2px dashed var(--line);border-radius:10px;padding:14px}
+@media(max-width:900px){.site{grid-template-columns:1fr}}
+@media(max-width:420px){.gl li{grid-template-columns:1fr}.gl img{width:100%;height:160px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<div class="in">
+<a class="logo" href="index.html">Sito<b>VIN</b><small>admin</small></a>
+<span class="sp"></span>
+<button type="button" class="thm" id="thm" aria-label="Uključi tamnu temu"><svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button type="button" class="btn alt" id="out" hidden>Odjava</button>
+</div>
+</header>
+
+<main>
+<section id="login" class="box">
+<h1>Prijava</h1>
+<p style="color:var(--mut);margin:0">Porudžbine i uređivanje sajta SitoVIN. Samo za vlasnika.</p>
+<form id="lf" novalidate>
+<label for="em">Mejl</label>
+<input type="email" id="em" autocomplete="username" required>
+<label for="pw">Lozinka</label>
+<input type="password" id="pw" autocomplete="current-password" required>
+<p class="err" id="lerr" role="alert" hidden></p>
+<div class="row" style="margin-top:18px"><button class="btn" type="submit" id="lbtn">Prijavi se</button></div>
+</form>
+<div class="note" id="nocfg" hidden>
+<p style="margin:0 0 10px"><b>Baza još nije povezana.</b> Porudžbine će se ovde pojavljivati kad podesite Supabase po uputstvu <i>PODESAVANJE-ADMINA.md</i> i upišete podatke u <i>config.js</i>.</p>
+<button type="button" class="btn alt" id="demo">Pogledaj primer sa izmišljenim porudžbinama</button>
+</div>
+</section>
+
+<section id="app" hidden>
+<p class="demo" id="demobar" hidden>Ovo je <b>primer</b> – porudžbine su izmišljene da vidite kako stranica radi. Izmene se ne čuvaju.</p>
+<div class="tabs" role="group" aria-label="Deo admin stranice">
+<button type="button" id="tOrd" aria-pressed="true">Porudžbine</button>
+<button type="button" id="tSite" aria-pressed="false">Uređivanje sajta</button>
+</div>
+<div id="pSite" hidden>
+<div class="site">
+<section class="box">
+<h2>Tekstovi na sajtu</h2>
+<p class="hint">Prazno polje: na sajtu ostaje početni tekst. Izmene se vide na sajtu čim osvežite stranicu.</p>
+<form id="txf" novalidate><div id="txt"></div>
+<div class="row" style="margin-top:16px"><button class="btn" type="submit" id="txs">Sačuvaj tekstove</button><a class="btn alt" href="index.html" target="_blank" rel="noopener">Otvori sajt</a></div>
+</form>
+</section>
+<section class="box">
+<h2>Galerija „Naši radovi”</h2>
+<p class="hint">Redosled ovde je redosled na sajtu. „Visoka” i „Široka” zauzimaju dva mesta u mreži.</p>
+<div id="gal"></div>
+<div class="add">
+<b>Dodaj fotografiju</b>
+<label for="gf">Fotografija (JPG ili PNG)</label>
+<input type="file" id="gf" accept="image/jpeg,image/png,image/webp">
+<label for="go">Opis ispod slike</label>
+<input type="text" id="go" maxlength="200" placeholder="Npr. Dresovi za FK Brus – brojevi i grb">
+<div class="row" style="margin-top:12px"><button type="button" class="btn" id="ga">Dodaj u galeriju</button></div>
+<p class="hint">Velika fotografija se sama smanji na 1600 piksela pre slanja, da se sajt brzo učitava.</p>
+</div>
+</section>
+</div>
+</div>
+<div id="pOrd">
+<div class="stats" id="stats" role="group" aria-label="Filter po statusu"></div>
+<div class="tools">
+<input type="search" id="q" placeholder="Pretraga: ime, telefon, firma…" aria-label="Pretraga porudžbina">
+<button type="button" class="btn alt" id="ref">Osveži</button>
+<small id="upd" aria-live="polite"></small>
+</div>
+<div class="lay" id="lay">
+<div id="lw"><ul id="list"></ul></div>
+<section id="det" class="box" aria-live="polite"><p style="color:var(--mut);margin:0">Izaberite porudžbinu sa spiska.</p></section>
+</div>
+</div>
+</section>
+</main>
+
+<dialog id="dd">
+<h2 id="ddh">Obrisati porudžbinu?</h2>
+<p id="ddt"></p>
+<p style="color:var(--mut)" id="ddw">Brišu se i fajlovi kupca. Ovo se ne može vratiti.</p>
+<div class="row"><button type="button" class="btn" id="ddy">Obriši</button><button type="button" class="btn alt" id="ddn">Odustani</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script>
+{
+const CFG = window.SITOVIN || {};
+const BASE = (CFG.SUPABASE_URL || "").replace(/\/+$/, ""), KEY = CFG.SUPABASE_KEY || "";
+const READY = !!(BASE && KEY);
+const BUCKET = "porudzbine";
+const ST = {
+  nova:{t:"Nova", c:"#c8102e"}, u_izradi:{t:"U izradi", c:"#b45309"}, gotova:{t:"Gotova", c:"#15803d"},
+  preuzeta:{t:"Preuzeta", c:"#52525b"}, otkazana:{t:"Otkazana", c:"#71717a"}
+};
+const SIZES = ["XS","S","M","L","XL","2XL","3XL"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hex = s => /^#[0-9a-f]{6}$/i.test(s || "") ? s : "#cccccc";
+let orders = [], filter = "nova", sel = null, demo = false, ses = null, timer = null;
+
+// ---------- Tema ----------
+const root = document.documentElement, dq = matchMedia("(prefers-color-scheme: dark)");
+const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : dq.matches;
+const showTheme = () => { root.classList.toggle("dark-on", isDark()); $("thm").setAttribute("aria-label", isDark() ? "Uključi svetlu temu" : "Uključi tamnu temu"); };
+$("thm").addEventListener("click", () => { const t = isDark() ? "light" : "dark"; root.dataset.theme = t; try { localStorage.setItem("sitovin-tema", t); } catch {} showTheme(); });
+dq.addEventListener("change", showTheme); showTheme();
+
+function toast(t) { $("toast").textContent = t; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").textContent = "", 2500); }
+
+// ---------- Supabase (preko običnog fetch-a, bez dodatnih biblioteka) ----------
+const hdrs = (extra = {}) => ({apikey:KEY, Authorization:"Bearer " + (ses ? ses.access_token : KEY), ...extra});
+function keep(s) { ses = s; try { s ? sessionStorage.setItem("sitovin-ses", JSON.stringify(s)) : sessionStorage.removeItem("sitovin-ses"); } catch {} }
+async function auth(body, grant) {
+  const r = await fetch(BASE + "/auth/v1/token?grant_type=" + grant, {method:"POST", headers:{apikey:KEY, "Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error_description || j.msg || "Prijava nije uspela");
+  keep({access_token:j.access_token, refresh_token:j.refresh_token, expires_at:j.expires_at || (Date.now() / 1000 + (j.expires_in || 3600))});
+}
+async function fresh() { if (ses && ses.expires_at * 1000 - Date.now() < 60000) await auth({refresh_token:ses.refresh_token}, "refresh_token"); }
+async function api(path, opt = {}) {
+  await fresh();
+  const r = await fetch(BASE + path, {...opt, headers:hdrs({"Content-Type":"application/json", ...(opt.headers || {})})});
+  if (r.status === 401) { logout(); throw new Error("Sesija je istekla. Prijavite se ponovo."); }
+  if (!r.ok) throw new Error((await r.text()) || r.statusText);
+  const t = await r.text(); return t ? JSON.parse(t) : null;
+}
+const db = {
+  list: () => api("/rest/v1/porudzbine?select=*&order=created_at.desc&limit=1000"),
+  save: (id, patch) => api("/rest/v1/porudzbine?id=eq." + encodeURIComponent(id), {method:"PATCH", headers:{Prefer:"return=minimal"}, body:JSON.stringify(patch)}),
+  del: async o => {
+    const paths = Object.values(o.fajlovi || {}).filter(Boolean);
+    if (paths.length) await api("/storage/v1/object/" + BUCKET, {method:"DELETE", body:JSON.stringify({prefixes:paths})}).catch(() => {});
+    await api("/rest/v1/porudzbine?id=eq." + encodeURIComponent(o.id), {method:"DELETE", headers:{Prefer:"return=minimal"}});
+  },
+  url: async (path, download) => {
+    const j = await api("/storage/v1/object/sign/" + BUCKET + "/" + path.split("/").map(encodeURIComponent).join("/"), {method:"POST", body:JSON.stringify({expiresIn:3600})});
+    const u = BASE + "/storage/v1" + (j.signedURL || j.signedUrl);
+    return download ? u + "&download=" + encodeURIComponent(download) : u;
+  }
+};
+
+// ---------- Primer (dok baza nije podešena) ----------
+function sample() {
+  const d = n => new Date(Date.now() - n * 36e5).toISOString();
+  const day = n => { const x = new Date(); x.setDate(x.getDate() + n); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); };
+  return [
+    {id:"p1", created_at:d(2), status:"nova", proizvod:"Majica", boja:"Crvena", boja_hex:"#ff0000", kolicine:{M:6, L:8, XL:4}, ukupno:18, tehnika:"Sitoštampa", rok:day(5), ime:"Primer – Petar P.", telefon:"060 000 0001", email:"", firma:"FK Primer", napomena:"Grb na prsima, brojevi na leđima.", dizajn:{front:{text:"FK PRIMER", tc:"#ffffff", name:"grb.png"}, back:{text:"10", tc:"#ffffff"}}, fajlovi:{}, interna_napomena:""},
+    {id:"p2", created_at:d(20), status:"nova", proizvod:"Duks sa kapuljačom", boja:"Crna", boja_hex:"#000000", kolicine:{S:2, M:3}, ukupno:5, tehnika:"Ne znam – posavetujte me", rok:null, ime:"Primer – Jelena J.", telefon:"060 000 0002", email:"primer@example.com", firma:"", napomena:"", dizajn:{front:{text:"OŠ PRIMER", tc:"#ffffff"}}, fajlovi:{}, interna_napomena:""},
+    {id:"p3", created_at:d(50), status:"u_izradi", proizvod:"Majica", boja:"Bela", boja_hex:"#ffffff", kolicine:{L:40, XL:20}, ukupno:60, tehnika:"Sitoštampa", rok:day(1), ime:"Primer – Firma d.o.o.", telefon:"060 000 0003", email:"", firma:"Firma Primer", napomena:"Logo u dve boje.", dizajn:{front:{text:"FIRMA", tc:"#c8102e"}}, fajlovi:{}, interna_napomena:"Sito spremno, štampa u sredu."},
+    {id:"p4", created_at:d(130), status:"gotova", proizvod:"Majica", boja:"Kraljevska plava", boja_hex:"#4169e1", kolicine:{M:1}, ukupno:1, tehnika:"Flex folija", rok:day(-1), ime:"Primer – Ana A.", telefon:"060 000 0004", email:"", firma:"", napomena:"", dizajn:{back:{text:"ANA 7", tc:"#ffffff"}}, fajlovi:{}, interna_napomena:""}
+  ];
+}
+
+// ---------- Prikaz ----------
+const fmtDate = s => { const x = new Date(s); return x.toLocaleDateString("sr-Latn-RS", {day:"numeric", month:"numeric", year:"numeric"}) + " " + x.toLocaleTimeString("sr-Latn-RS", {hour:"2-digit", minute:"2-digit"}); };
+const fmtDay = s => s ? s.split("-").reverse().join(".") + "." : "";
+function due(o) {
+  if (!o.rok || o.status === "preuzeta" || o.status === "otkazana") return "";
+  const [y, m, dd] = o.rok.split("-").map(Number), t = new Date(); t.setHours(0, 0, 0, 0);
+  const n = Math.round((new Date(y, m - 1, dd) - t) / 864e5);
+  if (n < 0) return `<span class="late">rok prošao (${fmtDay(o.rok)})</span>`;
+  if (n <= 3) return `<span class="late">rok ${n === 0 ? "danas" : "za " + n + " d."}</span>`;
+  return "rok " + fmtDay(o.rok);
+}
+const qtyText = k => SIZES.filter(s => k && k[s]).map(s => s + " × " + k[s]).join(", ");
+function match(o, q) { return !q || [o.ime, o.telefon, o.firma, o.email, o.proizvod, o.boja].join(" ").toLowerCase().includes(q); }
+
+function renderStats() {
+  const n = s => orders.filter(o => s === "sve" || o.status === s).length;
+  $("stats").innerHTML = [["nova","Nove"],["u_izradi","U izradi"],["gotova","Gotove"],["preuzeta","Preuzete"],["otkazana","Otkazane"],["sve","Sve"]]
+    .map(([k, t]) => `<button type="button" data-f="${k}" aria-pressed="${filter === k}"><span class="dot" style="--c:${k === "sve" ? "var(--ink)" : ST[k].c}"></span>${t} <b>${n(k)}</b></button>`).join("");
+  const nn = n("nova"); document.title = (nn ? "(" + nn + ") " : "") + "SitoVIN – porudžbine";
+}
+function renderList() {
+  const q = $("q").value.trim().toLowerCase();
+  const rows = orders.filter(o => (filter === "sve" || o.status === filter) && match(o, q));
+  $("list").innerHTML = rows.length ? rows.map(o => `<li><button type="button" data-id="${esc(o.id)}" style="--c:${ST[o.status].c}" aria-current="${sel === o.id}">
+    <span class="nm">${esc(o.ime)}${o.firma ? " · " + esc(o.firma) : ""}</span>
+    <span class="bdg" style="--c:${ST[o.status].c}">${ST[o.status].t}</span>
+    <span class="mt">${esc(o.proizvod)} · <span class="sw" style="background:${hex(o.boja_hex)}"></span>${esc(o.boja)} · ${o.ukupno} kom.</span>
+    <span class="mt">${fmtDate(o.created_at)} ${due(o) ? "· " + due(o) : ""}</span></button></li>`).join("")
+    : `<li class="empty">${orders.length ? "Nema porudžbina za ovaj filter." : "Još nema porudžbina."}</li>`;
+}
+function render() { renderStats(); renderList(); }
+
+const TEE = "M128 44 L170 24 Q200 46 230 24 L272 44 L352 104 L314 154 L290 138 L290 330 L110 330 L110 138 L86 154 L48 104 Z";
+const HOOD = "M152 60 L114 74 Q90 82 82 112 L56 344 L94 350 L114 172 L114 394 L286 394 L286 172 L306 350 L344 344 L318 112 Q310 82 286 74 L248 60 Z";
+function mini(o, d, side) {
+  const h = o.proizvod.startsWith("Duks"), c = hex(o.boja_hex);
+  const y = h ? (side === "front" ? 220 : 270) : (side === "front" ? 170 : 160);
+  return `<svg viewBox="0 0 400 ${h ? 410 : 350}" role="img" aria-label="Okvirni prikaz: ${esc(o.proizvod)}, ${esc(o.boja)}">
+    ${h ? `<path d="M146 66 Q138 12 200 8 Q262 12 254 66 Z" fill="${c}" stroke="#0005" stroke-width="2"/>` : ""}
+    <path d="${h ? HOOD : TEE}" fill="${c}" stroke="#0005" stroke-width="2"/>
+    ${d && d.text ? `<text x="200" y="${y}" text-anchor="middle" font-family="${esc((d.ff || "Arial Black,sans-serif").replace(/"/g, "'"))}" font-weight="700" font-size="${Math.min(34, Math.floor(170 / (d.text.length * .78)))}" fill="${hex(d.tc)}">${esc(d.text)}</text>` : ""}
+    ${d && d.name ? `<text x="200" y="${y - 50}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" fill="${hex(d.tc)}">[ logo ]</text>` : ""}</svg>`;
+}
+function sideBox(o, k, label) {
+  const d = (o.dizajn || {})[k], f = o.fajlovi || {};
+  if (!d && !f[k] && !f["pregled_" + k]) return `<div class="side"><b>${label}</b><p style="color:var(--mut)">Bez štampe</p></div>`;
+  return `<div class="side"><b>${label}</b>
+    <div data-prev="${esc(f["pregled_" + k] || "")}" style="margin-top:8px">${mini(o, d, k)}</div>
+    ${d && d.text ? `<p>Natpis: <b>${esc(d.text)}</b> <span class="sw" style="background:${hex(d.tc)};margin-left:6px"></span>${d.font ? `<br>Font: ${esc(d.font)}` : ""}</p>` : ""}
+    ${d && d.name ? `<p>Fajl kupca: <b>${esc(d.name)}</b></p>` : ""}
+    ${f[k] ? `<p><button type="button" class="btn alt" data-dl="${esc(f[k])}" data-nm="${esc((d && d.name) || "fajl")}">Preuzmi fajl kupca</button></p>` : ""}</div>`;
+}
+function renderDet() {
+  const o = orders.find(x => x.id === sel);
+  $("lay").classList.toggle("open", !!o);
+  if (!o) { $("det").innerHTML = `<p style="color:var(--mut);margin:0">Izaberite porudžbinu sa spiska.</p>`; return; }
+  const tel = o.telefon.replace(/[^\d+]/g, "");
+  $("det").innerHTML = `
+    <button type="button" class="btn alt back" id="bk">← Nazad na spisak</button>
+    <div class="row" style="justify-content:space-between;margin-top:6px"><h2 style="margin:0">${esc(o.ime)}</h2><span class="bdg" style="--c:${ST[o.status].c}">${ST[o.status].t}</span></div>
+    <p style="color:var(--mut);margin:4px 0 14px">${o.firma ? esc(o.firma) + " · " : ""}stiglo ${fmtDate(o.created_at)}</p>
+    <div class="row">
+      <a class="btn" href="tel:${esc(tel)}">Pozovi ${esc(o.telefon)}</a>
+      ${o.email ? `<a class="btn alt" href="mailto:${esc(o.email)}?subject=${encodeURIComponent("Vaša porudžbina – SitoVIN")}">Pošalji mejl</a>` : ""}
+      <button type="button" class="btn alt" id="cp">Kopiraj podatke</button>
+    </div>
+    <label for="sst">Status</label>
+    <select id="sst">${Object.entries(ST).map(([k, v]) => `<option value="${k}"${k === o.status ? " selected" : ""}>${v.t}</option>`).join("")}</select>
+    <h3>Porudžbina</h3>
+    <dl>
+      <dt>Proizvod</dt><dd>${esc(o.proizvod)}</dd>
+      <dt>Boja</dt><dd><span class="sw" style="background:${hex(o.boja_hex)}"></span>${esc(o.boja)}</dd>
+      <dt>Količine</dt><dd><div class="chips">${SIZES.filter(s => o.kolicine && o.kolicine[s]).map(s => `<span>${s} × ${+o.kolicine[s]}</span>`).join("")}</div><div style="margin-top:4px">ukupno ${o.ukupno} kom.</div></dd>
+      <dt>Tehnika</dt><dd>${esc(o.tehnika || "–")}</dd>
+      <dt>Rok</dt><dd>${o.rok ? fmtDay(o.rok) + " " + (due(o).includes("late") ? due(o) : "") : "nije naveden"}</dd>
+      <dt>Telefon</dt><dd>${esc(o.telefon)}</dd>
+      <dt>Mejl</dt><dd>${o.email ? esc(o.email) : "–"}</dd>
+    </dl>
+    ${o.napomena ? `<h3>Napomena kupca</h3><p style="margin:0;white-space:pre-wrap">${esc(o.napomena)}</p>` : ""}
+    <h3>Dizajn</h3>
+    <div class="sides">${sideBox(o, "front", "Prednja strana")}${sideBox(o, "back", "Zadnja strana")}</div>
+    <p style="color:var(--mut);font-size:14px">Ako je kupac poslao sliku, prikazan je njegov pregled. Inače je ovo okvirni crtež sa bojom i natpisom.</p>
+    ${(o.fajlovi || {}).pdf || (o.fajlovi || {}).svg || demo ? `<div class="row">${(o.fajlovi || {}).pdf || demo ? `<button type="button" class="btn alt" data-dl="${esc((o.fajlovi || {}).pdf || "x")}" data-nm="SitoVIN-predlog.pdf">Preuzmi PDF</button>` : ""}${(o.fajlovi || {}).svg || demo ? `<button type="button" class="btn alt" data-dl="${esc((o.fajlovi || {}).svg || "x")}" data-nm="SitoVIN-dizajn-corel.svg">Preuzmi za CorelDRAW (SVG)</button>` : ""}</div>` : ""}
+    <label for="int">Interna napomena (vidite samo vi)</label>
+    <textarea id="int" rows="3">${esc(o.interna_napomena || "")}</textarea>
+    <div class="row" style="margin-top:10px;justify-content:space-between">
+      <button type="button" class="btn alt" id="sv">Sačuvaj napomenu</button>
+      <button type="button" class="btn del" id="rm">Obriši porudžbinu</button>
+    </div>`;
+  if (!demo) $("det").querySelectorAll("[data-prev]").forEach(async el => {
+    if (!el.dataset.prev) return;
+    try { const u = await db.url(el.dataset.prev); el.innerHTML = `<img src="${esc(u)}" alt="Pregled dizajna koji je kupac napravio">`; } catch {}
+  });
+}
+
+async function update(o, patch, msg) {
+  try { if (!demo) await db.save(o.id, patch); Object.assign(o, patch); render(); renderDet(); toast(msg); }
+  catch (e) { toast("Čuvanje nije uspelo: " + e.message); }
+}
+async function load(quiet) {
+  if (demo) { render(); return; }
+  try {
+    orders = await db.list();
+    render(); if (sel && !orders.some(o => o.id === sel)) sel = null; if (!quiet) renderDet();
+    $("upd").textContent = "Osveženo u " + new Date().toLocaleTimeString("sr-Latn-RS", {hour:"2-digit", minute:"2-digit"});
+  } catch (e) { $("upd").textContent = "Osvežavanje nije uspelo: " + e.message; }
+}
+function start() {
+  $("login").hidden = true; $("app").hidden = false; $("out").hidden = false;
+  $("demobar").hidden = !demo;
+  texts = null; gal = []; tab(false);
+  load(); clearInterval(timer); if (!demo) timer = setInterval(() => load(true), 60000);
+}
+function logout() {
+  keep(null); clearInterval(timer); orders = []; sel = null; demo = false;
+  $("app").hidden = true; $("out").hidden = true; $("login").hidden = false; $("pw").value = "";
+}
+
+// ---------- Događaji ----------
+$("lf").addEventListener("submit", async e => {
+  e.preventDefault();
+  const er = $("lerr"); er.hidden = true;
+  if (!READY) { er.textContent = "Baza još nije povezana – pogledajte primer ispod."; er.hidden = false; return; }
+  if (!$("em").value.trim() || !$("pw").value) { er.textContent = "Upišite mejl i lozinku."; er.hidden = false; return; }
+  $("lbtn").disabled = true;
+  try { await auth({email:$("em").value.trim(), password:$("pw").value}, "password"); $("pw").value = ""; start(); }
+  catch { er.textContent = "Pogrešan mejl ili lozinka."; er.hidden = false; }
+  $("lbtn").disabled = false;
+});
+$("demo").addEventListener("click", () => { demo = true; orders = sample(); start(); });
+$("out").addEventListener("click", logout);
+$("stats").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; render(); } });
+$("q").addEventListener("input", renderList);
+$("ref").addEventListener("click", () => load());
+$("list").addEventListener("click", e => {
+  const b = e.target.closest("[data-id]"); if (!b) return;
+  sel = b.dataset.id; renderList(); renderDet();
+  if (matchMedia("(max-width:900px)").matches) scrollTo(0, 0);
+});
+$("det").addEventListener("change", e => {
+  if (e.target.id !== "sst") return;
+  const o = orders.find(x => x.id === sel); update(o, {status:e.target.value}, "Status: " + ST[e.target.value].t);
+});
+$("det").addEventListener("click", async e => {
+  const o = orders.find(x => x.id === sel); if (!o) return;
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.id === "bk") { sel = null; renderList(); renderDet(); }
+  if (t.id === "sv") update(o, {interna_napomena:$("int").value}, "Napomena sačuvana");
+  if (t.id === "rm") ask("Obrisati porudžbinu?", o.ime + " – " + o.proizvod + ", " + o.ukupno + " kom.", "Brišu se i fajlovi kupca. Ovo se ne može vratiti.", async () => {
+    try { if (!demo) await db.del(o); orders = orders.filter(x => x !== o); sel = null; render(); renderDet(); toast("Porudžbina obrisana"); }
+    catch (e) { toast("Brisanje nije uspelo: " + e.message); }
+  });
+  if (t.id === "cp") {
+    const txt = [o.ime + (o.firma ? " (" + o.firma + ")" : ""), "Tel: " + o.telefon, o.email ? "Mejl: " + o.email : "", o.proizvod + ", " + o.boja, "Količine: " + qtyText(o.kolicine) + " – ukupno " + o.ukupno, "Tehnika: " + (o.tehnika || "–"), o.rok ? "Rok: " + fmtDay(o.rok) : "", o.napomena ? "Napomena: " + o.napomena : ""].filter(Boolean).join("\n");
+    try { await navigator.clipboard.writeText(txt); toast("Podaci kopirani"); } catch { toast("Kopiranje nije uspelo"); }
+  }
+  if (t.dataset.dl) {
+    if (demo) { toast("U primeru nema pravih fajlova"); return; }
+    try { location.href = await db.url(t.dataset.dl, t.dataset.nm); } catch (er) { toast("Preuzimanje nije uspelo"); }
+  }
+});
+// Potvrda brisanja (porudžbine i fotografije)
+let asked = null;
+function ask(title, text, warn, fn) { $("ddh").textContent = title; $("ddt").textContent = text; $("ddw").textContent = warn; asked = fn; $("dd").showModal(); }
+$("ddn").addEventListener("click", () => { asked = null; $("dd").close(); });
+$("ddy").addEventListener("click", () => { const fn = asked; asked = null; $("dd").close(); if (fn) fn(); });
+
+// ---------- Uređivanje sajta ----------
+const FIELDS = [
+  ["instagram", "Instagram nalog", "sito_vin", "Korisničko ime (sa @ ili bez) ili link do profila sa Instagrama. Nalog mora biti javan. Prazno = Instagram se ne prikazuje na sajtu.", 100, 1],
+  ["obavestenje", "Obaveštenje na vrhu sajta", "", "Npr. „Od 31. 12. do 3. 1. ne radimo.” Prazno = obaveštenje se ne prikazuje.", 200, 2],
+  ["hero_naslov", "Glavni naslov", "Štampa na majicama, radnim odelima i dresovima – iz Brusa", "", 120, 2],
+  ["hero_tekst", "Tekst ispod glavnog naslova", "Porodična radionica SitoVIN od 2006. godine štampa logo, natpise, imena i brojeve za firme, klubove i škole. Sitoštampa, DTF štampa i flex folija, a dizajn možemo i da napravimo umesto vas.", "", 500, 4],
+  ["radno_vreme", "Radno vreme", "", "Npr. Ponedeljak–petak 8–16 h, subota 8–13 h. Svaki red se prikazuje u novom redu.", 200, 2],
+  ["dostava", "Korak „Štampa i preuzimanje”", "Odštampamo i dogovorimo preuzimanje u Brusu ili slanje. [Proverite: šaljete li i poštom?]", "Napišite da li šaljete poštom ili kurirskom službom.", 300, 3],
+  ["o_nama_1", "O nama – prvi pasus", "SitoVIN je osnovan 2006. kao mala porodična firma, da bi lokalnoj zajednici pružio kvalitetnu štampu na tekstilu. Danas štampamo za firme, sportske klubove i kooperante širom Srbije.", "", 800, 4],
+  ["o_nama_2", "O nama – drugi pasus", "Svaki posao radimo prema potrebama klijenta – od jedne majice do opreme za ceo tim.", "", 800, 3]
+];
+const START_GAL = [
+  ["img/1.jpg", "Dres sa našim znakom – bela sitoštampa na crvenom", "Crveni dečji dres sa belim natpisom Sitoštampa SitoVIN na majici i šortsu", "tall"],
+  ["img/2.jpg", "Polo majica „Volim Brus” – dve boje, logo na grudima i natpis na kragni", "Bela polo majica sa natpisom Volim Brus u crvenoj i zlatnoj boji", "tall"],
+  ["img/9.jpg", "Kompleti dresova u svim bojama", "Sportski dresovi, šorcevi i majice bez rukava u raznim bojama", "wide"],
+  ["img/3.jpg", "Majica za kraj školske godine", "Siva polo majica sa ćiriličnim natpisom na grudima", ""],
+  ["img/4.jpg", "Leđa iste majice – imena cele generacije", "Leđa sive polo majice sa spiskom imena generacije, imena su zamućena", ""],
+  ["img/5.jpg", "Fudbalski dres – broj, grb i sponzor", "Beli fudbalski dres sa brojem 8, grbom i logom sponzora", ""],
+  ["img/6.jpg", "Dresovi za fudbalske klubove – brojevi, grbovi, sponzori", "Fudbalski dresovi sa brojevima, grbovima i imenima sponzora", "wide"],
+  ["img/7.jpg", "Odštampane majice prolaze kroz sušaru", "Bela majica sa logom na traci sušare ispod ventilatora", ""],
+  ["img/8.jpg", "Tamne majice sa svetlom štampom", "Tamnoplave majice sa svetloplavom štampom na traci sušare", ""]
+];
+const igName = v => { const m = String(v || "").trim().replace(/^@/, "").match(/^(?:https?:\/\/)?(?:www\.)?(?:instagram\.com\/)?([A-Za-z0-9._]{1,30})\/?(?:[?#].*)?$/); return m && !/^(p|reel|reels|explore|stories|accounts)$/i.test(m[1]) ? m[1] : ""; };
+const GB = "galerija";
+let texts = null, gal = [];
+const isLocal = src => /^img\/[\w.\-]+$/.test(src);
+const picUrl = src => isLocal(src) || (demo && src.startsWith("blob:")) ? src : /^[\w.\-\/]+$/.test(src) ? BASE + "/storage/v1/object/public/" + GB + "/" + src : "";
+const newId = () => crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+const sdb = {
+  texts: () => api("/rest/v1/sajt?select=kljuc,vrednost"),
+  saveTexts: rows => api("/rest/v1/sajt?on_conflict=kljuc", {method:"POST", headers:{Prefer:"resolution=merge-duplicates,return=minimal"}, body:JSON.stringify(rows)}),
+  gal: () => api("/rest/v1/galerija?select=*&order=redosled.asc,created_at.asc"),
+  add: rows => api("/rest/v1/galerija", {method:"POST", headers:{Prefer:"return=representation"}, body:JSON.stringify(rows)}),
+  patch: (id, p) => api("/rest/v1/galerija?id=eq." + encodeURIComponent(id), {method:"PATCH", headers:{Prefer:"return=minimal"}, body:JSON.stringify(p)}),
+  del: async g => {
+    if (!isLocal(g.src)) await api("/storage/v1/object/" + GB, {method:"DELETE", body:JSON.stringify({prefixes:[g.src]})}).catch(() => {});
+    await api("/rest/v1/galerija?id=eq." + encodeURIComponent(g.id), {method:"DELETE", headers:{Prefer:"return=minimal"}});
+  },
+  upload: async (path, blob) => {
+    await fresh();
+    const r = await fetch(BASE + "/storage/v1/object/" + GB + "/" + path, {method:"POST", headers:hdrs({"Content-Type":"image/jpeg"}), body:blob});
+    if (!r.ok) throw new Error((await r.text()) || r.statusText);
+  }
+};
+function tab(site) {
+  $("tSite").setAttribute("aria-pressed", site); $("tOrd").setAttribute("aria-pressed", !site);
+  $("pSite").hidden = !site; $("pOrd").hidden = site;
+  if (site && !texts) loadSite();
+}
+async function loadSite() {
+  $("txt").innerHTML = `<p class="hint">Učitavam…</p>`; $("gal").innerHTML = "";
+  try {
+    if (demo) { texts = {}; gal = []; }
+    else {
+      const [t, g] = await Promise.all([sdb.texts(), sdb.gal()]);
+      texts = Object.fromEntries(t.map(r => [r.kljuc, r.vrednost])); gal = g;
+    }
+    renderTexts(); renderGal();
+  } catch (e) {
+    texts = null;
+    $("txt").innerHTML = `<p class="err">Učitavanje nije uspelo. Da li ste u Supabase-u pokrenuli novi deo fajla supabase.sql (tačke 5–7)?</p><p class="hint">${esc(e.message).slice(0, 200)}</p>`;
+  }
+}
+function renderTexts() {
+  $("txt").innerHTML = FIELDS.map(([k, l, def, hint, max, rows]) => `
+    <label for="f-${k}">${esc(l)}</label>
+    <textarea id="f-${k}" data-k="${k}" rows="${rows}" maxlength="${max}" placeholder="${esc(def || hint)}">${esc(k in texts ? texts[k] : def)}</textarea>
+    ${hint ? `<p class="hint">${esc(hint)}</p>` : ""}`).join("");
+}
+function renderGal() {
+  if (!gal.length) {
+    $("gal").innerHTML = `<div class="note"><p style="margin:0 0 10px">Na sajtu su sada <b>početne fotografije</b> (9 komada). Da biste ih ovde menjali, brisali i premeštali, prvo ih prenesite.</p>
+      <button type="button" class="btn alt" id="gimp">Prenesi postojeće fotografije</button>
+      <p class="hint">Ako kasnije obrišete sve fotografije, sajt ponovo prikazuje početnih 9.</p></div>`;
+    return;
+  }
+  $("gal").innerHTML = `<ol class="gl">${gal.map((g, i) => `<li>
+    <img src="${esc(picUrl(g.src))}" alt="">
+    <div>
+      <label for="o-${esc(g.id)}">Opis ${i + 1}</label>
+      <input type="text" id="o-${esc(g.id)}" data-op="${esc(g.id)}" maxlength="200" value="${esc(g.opis)}">
+      <div class="row">
+        <select data-sz="${esc(g.id)}" aria-label="Veličina u mreži" style="width:auto">
+          ${[["", "Obična"], ["tall", "Visoka"], ["wide", "Široka"]].map(([v, t]) => `<option value="${v}"${g.velicina === v ? " selected" : ""}>${t}</option>`).join("")}
+        </select>
+        <button type="button" class="btn alt" data-up="${i}" aria-label="Pomeri gore"${i ? "" : " disabled"}>↑</button>
+        <button type="button" class="btn alt" data-dn="${i}" aria-label="Pomeri dole"${i < gal.length - 1 ? "" : " disabled"}>↓</button>
+        <button type="button" class="btn del" data-rmg="${esc(g.id)}">Obriši</button>
+      </div>
+    </div></li>`).join("")}</ol>`;
+}
+async function shrink(file) {
+  const u = URL.createObjectURL(file);
+  try {
+    const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = u; });
+    const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight));
+    const cv = document.createElement("canvas"); cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k);
+    const x = cv.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0, cv.width, cv.height);
+    return await new Promise(r => cv.toBlob(r, "image/jpeg", .85));
+  } finally { URL.revokeObjectURL(u); }
+}
+async function galDo(fn, ok) {
+  try { await fn(); renderGal(); if (ok) toast(ok); }
+  catch (e) { toast("Nije uspelo: " + e.message.slice(0, 120)); try { if (!demo) gal = await sdb.gal(); } catch {} renderGal(); }
+}
+
+$("tOrd").addEventListener("click", () => tab(false));
+$("tSite").addEventListener("click", () => tab(true));
+$("txf").addEventListener("submit", async e => {
+  e.preventDefault();
+  const ig = $("f-instagram"), u = igName(ig.value);
+  if (ig.value.trim() && !u) { toast("Instagram: upišite korisničko ime ili link do profila"); ig.focus(); return; }
+  ig.value = u;
+  const rows = [...$("txt").querySelectorAll("textarea")].map(t => ({kljuc:t.dataset.k, vrednost:t.value.trim(), izmenjeno:new Date().toISOString()}));
+  $("txs").disabled = true;
+  try { if (!demo) await sdb.saveTexts(rows); rows.forEach(r => texts[r.kljuc] = r.vrednost); toast(demo ? "U primeru se ne čuva" : "Tekstovi sačuvani – osvežite sajt"); }
+  catch (er) { toast("Čuvanje nije uspelo: " + er.message.slice(0, 120)); }
+  $("txs").disabled = false;
+});
+$("pSite").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "gimp") galDo(async () => {
+    const rows = START_GAL.map(([src, opis, alt, velicina], i) => ({src, opis, alt, velicina, redosled:i + 1}));
+    gal = demo ? rows.map(r => ({...r, id:newId()})) : await sdb.add(rows);
+  }, "Fotografije prenete");
+  const sw = (i, j) => galDo(async () => {
+    const a = gal[i], c = gal[j]; if (!a || !c) return;
+    let ra = c.redosled, rc = a.redosled; if (ra === rc) { ra = j + 1; rc = i + 1; }
+    if (!demo) { await sdb.patch(a.id, {redosled:ra}); await sdb.patch(c.id, {redosled:rc}); }
+    a.redosled = ra; c.redosled = rc; gal[i] = c; gal[j] = a;
+  });
+  if (b.dataset.up) sw(+b.dataset.up, +b.dataset.up - 1);
+  if (b.dataset.dn) sw(+b.dataset.dn, +b.dataset.dn + 1);
+  if (b.dataset.rmg) {
+    const g = gal.find(x => x.id === b.dataset.rmg); if (!g) return;
+    ask("Obrisati fotografiju?", g.opis || "Fotografija bez opisa", isLocal(g.src) ? "Uklanja se sa sajta. Početna fotografija ostaje u folderu img." : "Fotografija se briše i ne može se vratiti.",
+      () => galDo(async () => { if (!demo) await sdb.del(g); gal = gal.filter(x => x !== g); }, "Fotografija obrisana"));
+  }
+  if (b.id === "ga") {
+    const f = $("gf").files[0];
+    if (!f) { toast("Prvo izaberite fotografiju"); return; }
+    b.disabled = true; b.textContent = "Šaljem…";
+    galDo(async () => {
+      let blob;
+      try { blob = await shrink(f); } catch { throw new Error("ovaj format slike ne može da se otvori. Sačuvajte je kao JPG."); }
+      const opis = $("go").value.trim(), row = {src:"", opis, alt:opis || "Fotografija rada", velicina:"", redosled:(gal.length ? Math.max(...gal.map(x => x.redosled)) : 0) + 1};
+      if (demo) { row.src = URL.createObjectURL(blob); row.id = newId(); gal.push(row); }
+      else {
+        row.src = newId() + ".jpg";
+        await sdb.upload(row.src, blob);
+        gal.push(...await sdb.add([row]));
+      }
+      $("gf").value = ""; $("go").value = "";
+    }, demo ? "Dodato (u primeru se ne čuva)" : "Fotografija dodata").finally(() => { b.disabled = false; b.textContent = "Dodaj u galeriju"; });
+  }
+});
+$("pSite").addEventListener("change", e => {
+  const t = e.target, id = t.dataset.op || t.dataset.sz; if (!id) return;
+  const g = gal.find(x => x.id === id); if (!g) return;
+  const p = t.dataset.op ? {opis:t.value.trim(), alt:t.value.trim() || g.alt} : {velicina:t.value};
+  galDo(async () => { if (!demo) await sdb.patch(id, p); Object.assign(g, p); }, "Sačuvano");
+});
+
+// ---------- Početak ----------
+$("nocfg").hidden = READY;
+try { const s = JSON.parse(sessionStorage.getItem("sitovin-ses") || "null"); if (READY && s && s.refresh_token) { ses = s; start(); } } catch {}
+}
+</script>
+</body>
+</html>

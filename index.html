@@ -1,208 +1,1023 @@
 <!DOCTYPE html>
-<html lang="sr">
+<html lang="sr-Latn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="SitoVIN - Profesionalna štampa tekstila od 2006. godine. Radna odela, majice, duksevi, trenerke, dresovi za timove i kačketi sa vrhunskom kvalitetom.">
-<meta name="keywords" content="štampa tekstila, majice, radna odela, duksevi, trenerke, dresovi, kačketi, profesionalna štampa, Brus">
-<meta name="author" content="SitoVIN">
-<title>SitoVIN | Profesionalna štampa tekstila - Brus</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c8102e">
+<link rel="icon" type="image/png" href="img/ikona.png">
+<link rel="apple-touch-icon" href="img/ikona.png">
+<title>SitoVIN – sitoštampa, DTF i flex štampa na tekstilu, Brus</title>
+<meta name="description" content="Porodična radionica iz Brusa od 2006. Sitoštampa do 4 boje, DTF štampa i flex folija na majicama, radnim odelima, duksevima, dresovima i kačketima, kao i kalendari, upaljači i hemijske olovke sa logom. Bez minimalne količine.">
+<meta property="og:title" content="SitoVIN – štampa na tekstilu, Brus">
+<meta property="og:description" content="Sitoštampa, DTF i flex folija na majicama, radnim odelima, dresovima i kačketima, plus kalendari, upaljači i hemijske sa logom. Od 1 komada. Pozovite 064 2993682.">
+<meta property="og:type" content="website">
+<script>{const d=document.documentElement;d.classList.add("js");try{const t=localStorage.getItem("sitovin-tema");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}}</script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font-family:'Poppins',sans-serif;background:#0f0f0f;color:#fff;line-height:1.6;font-size:16px}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1b1c1f);--panel:light-dark(#f4f4f5,#26282c);--ink:light-dark(#1f2226,#f2f2f3);--mut:light-dark(#4b4f56,#c3c5ca);
+--blue:#c8102e;--blue2:light-dark(#a50d26,#ff8a99);--mag:#c8102e;--cyan:#8a8f97;--line:light-dark(#e0e0e3,#3a3c41)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Segoe UI Black","Arial Black","Helvetica Neue",Arial,sans-serif;line-height:1.08;margin:0 0 .5em;font-weight:900}
+h1{font-size:clamp(34px,6vw,56px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:62ch}
+a{color:var(--blue2)}
+:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:6px;font-weight:700;text-decoration:none;background:var(--mag);color:#fff}
+.btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:hover{filter:brightness(1.1)}
 
-/* ---------- HEADER / MENI ---------- */
-header{background:#000;padding:15px 40px;display:flex;justify-content:space-between;align-items:center;gap:20px;position:sticky;top:0;z-index:1000;box-shadow:0 2px 10px rgba(255,204,0,0.2)}
-.logo{font-size:28px;font-weight:800;color:#fff;white-space:nowrap}
-.logo span{color:#ffcc00}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font:900 24px "Segoe UI Black","Arial Black",sans-serif;text-decoration:none;color:var(--ink);letter-spacing:-.5px}
+.logo b{color:var(--mag)}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--ink);font-weight:600;border-radius:6px}
+nav a:hover{background:var(--panel)}
+header .tel{flex:none}
+.thm{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .3s,background .3s}
+.thm:hover{transform:rotate(20deg);background:var(--panel)}
+.thm svg{grid-area:1/1}
+.thm .sun{display:none}
+.dark-on .thm .sun{display:block}.dark-on .thm .moon{display:none}
+@media(max-width:900px){html{scroll-padding-top:124px}header .wrap{padding-top:6px}nav{order:3;width:100%;margin:0 -12px}.thm{margin-left:auto}header .tel{min-height:44px;padding:8px 14px}}
 
-.menu-toggle{display:none;background:none;border:none;color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:4px 10px;font-family:inherit}
-.menu-toggle:hover{color:#ffcc00}
+.hero{background:var(--blue);color:#fff;padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero p{font-size:19px;color:#ffe3e6}
+.hero .btn.alt{color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0;list-style:none;color:#ffe3e6;font-size:16px}
+.facts li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mag);margin-right:8px;box-shadow:0 0 0 2px #fff}
+.art svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{max-width:440px}}
 
-nav{display:flex;align-items:center;justify-content:center;gap:30px;flex:1}
+.lead{color:var(--mut);font-size:18px}
+.tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.tech article{background:var(--panel);border-radius:10px;padding:24px;border-top:8px solid var(--c)}
+.tech .best{font-weight:700;color:var(--ink)}
+.tech ul{padding-left:20px;margin:0 0 16px;color:var(--mut)}
+.meter{margin:14px 0 18px;font-size:15px}
+.meter div{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:8px;margin:6px 0}
+.meter span{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--c)}
+@media(max-width:900px){.tech{grid-template-columns:1fr}}
 
-/* isti font za linkove i dugmad u meniju */
-nav a,
-.dropdown-btn{
-  font-family:'Poppins',sans-serif;
-  font-size:16px;
-  font-weight:500;
-  line-height:1.6;
-  color:#fff;
-  text-decoration:none;
-  transition:0.3s;
+.what{background:var(--panel)}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:10px;overflow:hidden;margin-top:28px}
+.items div{background:var(--bg);padding:22px}
+.items p{color:var(--mut);margin:0;font-size:16px}
+.items .big{grid-column:span 2;background:var(--mag);color:#fff}
+.items .big p{color:#ffe3e6}
+.promo{margin-top:48px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+.promo h3{font-size:clamp(22px,3vw,28px);margin:0}
+.promo p{margin:6px 0 0}
+.items.three{margin-top:20px}
+.items:not(.three)>:last-child{grid-column:1/-1}
+@media(min-width:561px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.items{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:561px) and (max-width:899px){.items.three{grid-template-columns:1fr}}
+@media(max-width:560px){.items .big{grid-column:auto}}
+
+.how ol{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.how li{counter-increment:s;border-top:3px solid var(--blue2);padding-top:14px}
+.how li::before{content:counter(s);font:900 40px "Arial Black",sans-serif;color:var(--mag);display:block;line-height:1}
+.how li p{color:var(--mut);font-size:16px;margin:0}
+.how li p a{color:var(--blue2);font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+.how .call{margin-top:14px;gap:8px;padding:10px 18px}
+footer a{color:inherit;font-weight:600;display:inline-block;padding:11px 0}
+@media(max-width:900px){.how ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.how ol{grid-template-columns:1fr}}
+
+.about{background:var(--blue);color:#fff}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.about p{color:#ffe3e6}
+.years{list-style:none;margin:0;padding:0;border-left:3px solid #fff3}
+.years li{padding:0 0 22px 22px;position:relative}
+.years li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--mag);border:3px solid var(--blue)}
+.years b{font:900 22px "Arial Black",sans-serif;display:block}
+.years span{color:#ffe3e6}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
+
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 20px;font-size:18px}
+dt{color:var(--mut)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.box{background:var(--panel);border-radius:10px;padding:28px}
+.box ul{padding-left:20px;color:var(--mut)}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));grid-auto-rows:240px;grid-auto-flow:dense;gap:12px;margin-top:28px}
+.gal button{position:relative;padding:0;border:0;border-radius:10px;overflow:hidden;cursor:zoom-in;background:var(--panel);font:inherit;text-align:start}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.gal button:hover img{transform:scale(1.04)}
+.gal span{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;background:#1f2226dd;color:#fff;font-size:15px;line-height:1.35}
+.gal .tall{grid-row:span 2}.gal .wide{grid-column:span 2}
+.gal-hint{display:none}
+.ig[hidden],.igc[hidden]{display:none!important}
+.ig{background:var(--panel)}
+.ig .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:40px;align-items:center}
+.ig .acts{margin-top:20px}
+.igf{container-type:inline-size;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 12px 32px #0000001f}
+.igf iframe{display:block;width:100%;height:560px;height:calc(66.67cqw + 158px);border:0}
+@media(max-width:820px){.ig .wrap{grid-template-columns:1fr;gap:24px}}
+@media(max-width:520px){
+.gal{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:12px;margin:20px -20px 0;padding:0 20px 6px;scroll-padding-inline:20px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal button{flex:0 0 84%;height:min(380px,62vh);scroll-snap-align:start}
+.gal img{height:100%}
+.gal-hint{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:15px;margin:18px 0 0}
 }
-nav a:hover,
-.dropdown-btn:hover{color:#ffcc00}
+dialog{border:0;border-radius:10px;padding:16px;max-width:min(94vw,900px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000c}
+#lbimg{display:block;max-width:100%;max-height:72vh;margin:0 auto;border-radius:6px}
+#lbcap{margin:12px 0}
+.order{background:var(--panel)}
+.studio{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.stage,.card{background:var(--bg);border-radius:10px;padding:20px}
+.stage .seg{margin-bottom:12px}
+#mock{width:100%;height:auto;display:block;max-height:560px;background:light-dark(#f2f2f3,#2c2e32);border-radius:8px;touch-action:pan-y}
+#mock:focus-visible{outline:3px solid var(--mag)}
+#img,#txt{cursor:move;touch-action:none}
+.hint{color:var(--mut);font-size:15px;margin:10px 0 0}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend,.l{font-weight:700;display:block;margin-bottom:8px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button,.pill span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true],.pill input:checked+span{border-color:var(--mag);background:var(--mag);color:#fff}
+.pill input,.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.pill input:focus-visible+span,.sw input:focus-visible+span{outline:3px solid var(--mag);outline-offset:3px}
+.sw{display:flex;flex-wrap:wrap;gap:6px}
+.sw label{display:block;padding:2px;cursor:pointer}
+.sw span{display:block;width:38px;height:38px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0004}
+.sw input:checked+span{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--mag)}
+.cname{color:var(--mut);font-size:15px;margin:8px 0 0}
+.own{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px}
+input[type=color]{width:48px;height:44px;padding:2px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+input[type=range]{width:100%;accent-color:var(--mag);min-height:32px}
+.f input:not([type=radio]):not([type=color]):not([type=range]):not([type=file]),.f select,.f textarea{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid light-dark(#9b9ea4,#5d6066);border-radius:6px;background:var(--bg);color:var(--ink)}
+input[type=file]{font:inherit;font-size:15px;max-width:100%}
+input[type=file]::file-selector-button{min-height:44px;padding:8px 14px;border:0;border-radius:6px;background:var(--blue);color:#fff;font:inherit;font-weight:700;margin-right:10px;cursor:pointer}
+.vh{position:absolute;opacity:0;width:1px;height:1px}
+.up{background:var(--blue);cursor:pointer}
+.vh:focus-visible+.up{outline:3px solid var(--mag);outline-offset:3px}
+.small{color:var(--mut);font-size:14px;margin:6px 0 0}
+.obav{margin:0;padding:10px 20px;text-align:center;background:var(--ink);color:var(--bg);font-weight:700;white-space:pre-line}
+.exp{margin-top:14px}.exp .btn{border:0;font:inherit;font-weight:700;cursor:pointer;padding:10px 16px}.exp .btn:disabled{opacity:.6;cursor:wait}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card{margin-top:28px}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.sizes label{text-align:center;font-weight:700;font-size:15px}
+.sizes input{text-align:center;margin-top:4px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.grid2 .full{grid-column:1/-1}
+.f label.l{margin-bottom:4px}
+.req{color:var(--mag)}
+.err{color:light-dark(#a50d26,#ff8a99);font-size:15px;margin:6px 0 0;font-weight:600}
+.total{font-weight:700;margin:10px 0 0}
+#status:empty{display:none}
+#status{margin-top:20px;background:var(--panel);border-left:6px solid var(--mag);padding:20px;border-radius:8px}
+#status pre{white-space:pre-wrap;background:var(--bg);padding:14px;border-radius:6px;font-size:14px;max-height:280px;overflow:auto}
+@media(max-width:860px){.studio{grid-template-columns:1fr}}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
 
-.dropdown{position:relative}
-.dropdown-btn{background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:5px;padding:0}
-
-.dropdown-content{display:none;position:absolute;top:100%;left:0;min-width:250px;background:#1c1c1c;box-shadow:0 8px 16px rgba(0,0,0,0.5);padding:10px 0;border-radius:8px;border:1px solid #ffcc00;z-index:1100}
-.dropdown-content a{display:block;padding:12px 20px;white-space:nowrap}
-.dropdown-content a:hover{background:#2a2a2a;color:#ffcc00;padding-left:25px}
-
-.dropdown.open .dropdown-content{display:block}
-@media (hover:hover) and (min-width:901px){
-  .dropdown:hover .dropdown-content{display:block}
+.hero .btn:not(.alt){background:#fff;color:#a50d26}
+.hero :focus-visible,.about :focus-visible{outline-color:#fff}
+.facts li::before,.years li::before{background:#fff;box-shadow:none}
+.years li::before{border-color:#c8102e}
+header{transition:box-shadow .4s}
+header.up2{box-shadow:0 8px 30px #0000001f}
+@media(prefers-reduced-motion:no-preference){
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .art{animation:float 7s ease-in-out infinite}
+.hero.off .art,.hero.off .art *{animation-play-state:paused!important}
+@keyframes float{50%{transform:translateY(-10px)}}
+.js .ink{transform-box:fill-box;transform-origin:center;animation:ink 1s cubic-bezier(.3,1.5,.5,1) var(--d) both}
+@keyframes ink{from{transform:scale(0);opacity:0}}
+.js .sq{animation:sweep 6s cubic-bezier(.6,0,.4,1) 1.2s infinite}
+@keyframes sweep{0%,100%{transform:translateY(0)}40%{transform:translateY(105px)}55%{transform:translateY(105px)}}
+.js .rv .meter i{transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.7,.2,1) calc(var(--d,0s) + .3s)}
+.js .rv.in .meter i{transform:none}
+.btn{transition:transform .25s,box-shadow .25s,filter .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #c8102e40}
+.hero .btn:hover{box-shadow:0 10px 24px #0000004d}
+.tech article,.items>div,.card,.stage{transition:transform .35s,box-shadow .35s}
+.tech article:hover,.items>div:hover{transform:translateY(-6px);box-shadow:0 18px 40px #0000001f}
+.gal button{transition:box-shadow .35s}
+.gal button:hover{box-shadow:0 18px 40px #0000002e}
+.gal img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gal button:hover img{transform:scale(1.07)}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:2px;background:var(--mag);transform:scaleX(0);transition:transform .3s}
+nav a:hover::after{transform:none}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.95)}}
+#img,#txt{transition:opacity .3s}
 }
-
-/* ---------- HERO ---------- */
-.hero{height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.85)),url('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab');background-size:cover;background-position:center;padding:20px}
-.hero h1{font-size:48px;margin-bottom:20px;animation:fadeInDown 1s}
-.hero p{max-width:650px;margin-bottom:30px;font-size:18px;animation:fadeInUp 1s}
-.btn{background:#ffcc00;color:#000;padding:14px 30px;text-decoration:none;font-weight:600;border-radius:30px;transition:0.3s;display:inline-block;cursor:pointer;border:none}
-.btn:hover{background:#fff;transform:scale(1.05)}
-
-/* ---------- SEKCIJE ---------- */
-section{padding:80px 40px;max-width:1200px;margin:auto}
-section.hero{max-width:none;margin:0}
-section h2{text-align:center;margin-bottom:50px;font-size:36px;color:#ffcc00}
-.about{text-align:center;max-width:800px;margin:auto;line-height:2}
-.about p{margin:15px 0;font-size:16px}
-.why-us-box{background:#1c1c1c;padding:25px;border-radius:15px;border-left:4px solid #ffcc00;margin-bottom:20px;margin-top:40px}
-.why-us-box h4{color:#ffcc00;margin-bottom:15px}
-.why-us-box p{color:#ccc;line-height:1.8;margin:10px 0}
-.contact-info{background:#1c1c1c;padding:40px;border-radius:15px;margin:30px 0;border-left:4px solid #ffcc00}
-.contact-info h3{color:#ffcc00;margin-bottom:20px}
-.contact-info p{margin:15px 0;font-size:16px}
-.contact-info a{color:#ffcc00;text-decoration:none;font-weight:600}
-.contact-info a:hover{text-decoration:underline}
-iframe{width:100%;height:400px;border:0;border-radius:15px;margin-top:30px}
-footer{background:#000;text-align:center;padding:30px;font-size:14px;margin-top:50px;border-top:1px solid #ffcc00}
-
-@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
-@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-
-/* ---------- TELEFON / TABLET ---------- */
-@media (max-width:900px){
-  header{padding:12px 20px;flex-wrap:wrap}
-  .logo{font-size:24px}
-  .menu-toggle{display:block}
-
-  nav{
-    display:none;
-    width:100%;
-    flex:none;
-    flex-direction:column;
-    align-items:stretch;
-    justify-content:flex-start;
-    gap:0;
-    margin-top:10px;
-    border-top:1px solid #333;
-  }
-  nav.open{display:flex}
-
-  nav > a,
-  .dropdown-btn{
-    width:100%;
-    justify-content:center;
-    text-align:center;
-    padding:14px 0;
-  }
-
-  .dropdown{width:100%}
-  .dropdown-content{
-    position:static;
-    min-width:0;
-    width:100%;
-    box-shadow:none;
-    border:none;
-    border-radius:0;
-    background:#111;
-    padding:0;
-  }
-  .dropdown-content a{text-align:center;padding:12px 20px;white-space:normal}
-  .dropdown-content a:hover{padding-left:20px}
-
-  .hero{height:auto;min-height:80vh}
-  .hero h1{font-size:32px}
-  .hero p{font-size:16px}
-  section{padding:40px 20px}
-  section h2{font-size:28px;margin-bottom:30px}
-  .contact-info{padding:25px}
-}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
 </head>
 <body>
 
 <header>
-  <a href="index.html" style="text-decoration:none"><div class="logo">Sito<span>VIN</span></div></a>
-
-  <button class="menu-toggle" id="menuToggle" aria-label="Otvori meni" aria-expanded="false">☰</button>
-
-  <nav id="mainNav">
-    <a href="index.html">O nama</a>
-
-    <div class="dropdown">
-      <button class="dropdown-btn" type="button">Tekstil ▼</button>
-      <div class="dropdown-content">
-        <a href="radna-odela.html">Radna odela</a>
-        <a href="majice.html">Majice</a>
-        <a href="duksevi.html">Duksevi i trenerke</a>
-        <a href="dresovi.html">Dresovi za timove</a>
-        <a href="kacketi.html">Kačketi</a>
-        <a href="dizajn.html">Izrada dizajna</a>
-      </div>
-    </div>
-
-    <a href="istorija.html">Istorija</a>
-
-    <div class="dropdown">
-      <button class="dropdown-btn" type="button">Štampa ▼</button>
-      <div class="dropdown-content">
-        <a href="sitostampa.html">Sitoštampa</a>
-        <a href="dtf.html">DTF štampa</a>
-        <a href="folija.html">Flex folija</a>
-      </div>
-    </div>
-
-    <a href="index.html#kontakt">Kontakt</a>
-  </nav>
+<div class="wrap">
+<a class="logo" href="#top">Sito<b>VIN</b></a>
+<nav aria-label="Glavni meni">
+<a href="#tehnike">Tehnike štampe</a>
+<a href="#sta-stampamo">Šta štampamo</a>
+<a href="#radovi">Radovi</a>
+<a href="#naruci">Naručite</a>
+<a href="#o-nama">O nama</a>
+<a href="#kontakt">Kontakt</a>
+</nav>
+<button type="button" class="thm" id="thm" aria-label="Uključi tamnu temu" title="Promeni temu"><svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<a class="btn tel" href="tel:+381642993682">064 2993682</a>
+</div>
 </header>
 
+<p class="obav" id="obav" role="note" hidden></p>
+<main id="top">
+
 <section class="hero">
-  <h1>Profesionalna štampa i izrada dizajna</h1>
-  <p>Majice, radna odela, trenerke, duksevi, dresovi za timove i kačketi – vrhunski kvalitet štampe za firme, timove i brendove.</p>
-  <p style="font-size:14px;margin-top:15px;opacity:0.9">📍 Poverljivi partneri od 2006. godine</p>
-  <a href="#kontakt" class="btn">Pošaljite upit</a>
+<div class="wrap">
+<div>
+<h1 data-k="hero_naslov">Štampa na majicama, radnim odelima i dresovima – iz Brusa</h1>
+<p data-k="hero_tekst">Porodična radionica SitoVIN od 2006. godine štampa logo, natpise, imena i brojeve za firme, klubove i škole. Sitoštampa, DTF štampa i flex folija, a dizajn možemo i da napravimo umesto vas.</p>
+<div class="acts">
+<a class="btn" href="tel:+381642993682">Pozovite 064 2993682</a>
+<a class="btn alt" href="#naruci">Napravite svoju majicu</a>
+</div>
+<ul class="facts">
+<li>Bez minimalne količine – i 1 komad</li>
+<li>Sitoštampa do 4 boje</li>
+<li>Besplatna konsultacija</li>
+</ul>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 400 340">
+<path d="M120 60 L165 40 Q200 62 235 40 L280 60 L340 110 L305 150 L285 135 L285 320 L115 320 L115 135 L95 150 L60 110 Z" fill="#fff"/>
+<g style="mix-blend-mode:multiply">
+<circle class="ink" style="--d:.3s" cx="180" cy="180" r="48" fill="#0091c7" opacity=".9"/>
+<circle class="ink" style="--d:.6s" cx="220" cy="180" r="48" fill="#c8102e" opacity=".9"/>
+<circle class="ink" style="--d:.9s" cx="200" cy="215" r="48" fill="#f2c200" opacity=".9"/>
+</g>
+<g class="sq">
+<rect x="40" y="128" width="320" height="16" rx="3" fill="#1f2226" opacity=".85" transform="rotate(-8 200 136)"/>
+<rect x="150" y="96" width="100" height="30" rx="4" fill="#c8102e" transform="rotate(-8 200 136)"/>
+</g>
+<text x="200" y="295" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="22" fill="#c8102e">VAŠ LOGO</text>
+</svg>
+</div>
+</div>
 </section>
 
-<section id="onama">
-  <h2>O nama</h2>
-  <div class="about">
-    <p>
-      <strong>SitoVIN</strong> je porodična firma iz Brusa specijalizovana za profesionalnu štampu i izradu dizajna na tekstilnim proizvodima.
-    </p>
-    <p>
-      Saradjujemo sa kooperantima i vršimo štampu na njihovim proizvodima po najstrožim standardima kvaliteta.
-      Naš prioritet su <strong>kvalitet, preciznost i dugotrajnost otiska</strong>.
-    </p>
-    <p>
-      Svaki projekat tretiramo individualno, prema specifičnim potrebama klijenta.
-      Štampa je otporna na pranje, habanje i teške uslove rada.
-    </p>
-  </div>
-
-  <div class="why-us-box">
-    <h4>🏆 Zašto izabrati SitoVIN?</h4>
-    <p>✓ Iskustvo od <strong>18+ godina</strong> u industriji štampe</p>
-    <p>✓ <strong>Premium materijali</strong> i najnovija tehnologija štampe</p>
-    <p>✓ <strong>Brz turn-around vreme</strong> - rezultati u najkraćem roku</p>
-    <p>✓ <strong>Konkurentne cene</strong> - najbolji odnos cena i kvaliteta</p>
-    <p>✓ <strong>Personalizovani pristup</strong> - svaki projekat je unikatan</p>
-    <p>✓ <strong>Besplatna konsultacija</strong> - pomoć od početka do kraja</p>
-    <p>✓ <strong>Bez minimalne količine</strong> - čak i 1 komad se može štampati!</p>
-  </div>
+<section id="tehnike">
+<div class="wrap">
+<h2>Koja štampa odgovara vašem poslu?</h2>
+<p class="lead">Tehniku biramo prema količini, broju boja i vrsti dizajna. Ako niste sigurni, pozovite – posavetovaćemo vas besplatno.</p>
+<div class="tech">
+<article style="--c:var(--blue2)">
+<h3>Sitoštampa</h3>
+<p class="best">Za srednje i veće serije, kad otisak mora dugo da traje.</p>
+<div class="meter">
+<div>Postojanost<span><i style="width:100%"></i></span></div>
+<div>Broj boja<span><i style="width:45%"></i></span></div>
+<div>Male serije<span><i style="width:30%"></i></span></div>
+</div>
+<ul>
+<li>Dizajn do 4 boje, precizno registrovan</li>
+<li>Intenzivne, pune boje, otporne na pranje</li>
+<li>Niža cena po komadu kod većih tiraža</li>
+</ul>
+</article>
+<article style="--c:light-dark(#2f3338,#d0d2d6)">
+<h3>DTF štampa</h3>
+<p class="best">Za šarene dizajne, fotografije i manje serije.</p>
+<div class="meter">
+<div>Postojanost<span><i style="width:80%"></i></span></div>
+<div>Broj boja<span><i style="width:100%"></i></span></div>
+<div>Male serije<span><i style="width:90%"></i></span></div>
+</div>
+<ul>
+<li>Neograničen broj boja i prelazi</li>
+<li>Sitni detalji, precizno</li>
+<li>Motiv se termopresom prenosi sa folije na tekstil</li>
+</ul>
+</article>
+<article style="--c:var(--cyan)">
+<h3>Flex folija</h3>
+<p class="best">Za imena, brojeve i natpise u jednoj ili dve boje.</p>
+<div class="meter">
+<div>Postojanost<span><i style="width:90%"></i></span></div>
+<div>Broj boja<span><i style="width:25%"></i></span></div>
+<div>Male serije<span><i style="width:100%"></i></span></div>
+</div>
+<ul>
+<li>Gladak, čist otisak sa oštrim ivicama</li>
+<li>Idealno za dresove i personalizaciju</li>
+<li>Pogodno i za pojedinačne komade</li>
+</ul>
+</article>
+</div>
+<p class="lead" style="margin-top:20px;font-size:15px">Linije pokazuju odnos između tehnika, nisu merenja.</p>
+</div>
 </section>
 
-<section id="kontakt">
-  <h2>Kontakt</h2>
-  <div class="contact-info">
-    <h3>📍 Pronađite nas</h3>
-    <p><strong>Adresa:</strong> Brus, Bože Jeličića 2</p>
-    <p><strong>Email:</strong> <a href="mailto:sitovin@mts.rs">sitovin@mts.rs</a></p>
-    <p><strong>Telefon:</strong> <a href="tel:+381642993682">064 2993682</a></p>
-    <p style="margin-top:30px;"><strong>Lokacija na Google
+<section class="what" id="sta-stampamo">
+<div class="wrap">
+<h2>Šta štampamo</h2>
+<p class="lead">Logo na prsima, leđima ili rukavu – u veličinama i bojama koje vam trebaju.</p>
+<div class="items">
+<div class="big"><h3>Dresovi za timove</h3><p>Fudbal, košarka, odbojka. Imena i brojevi na leđima, grb kluba na prsima.</p></div>
+<div><h3>Majice</h3><p>Klasične pamučne i polo majice, za promocije, događaje i firme.</p></div>
+<div><h3>Radna odela</h3><p>Kompleti, pantalone i bluze sa logom firme na prsima i leđima.</p></div>
+<div><h3>Duksevi i trenerke</h3><p>Sa kapuljačom, na rajsferšlus, fleece, kompletne trenerke za klubove i škole.</p></div>
+<div><h3>Kačketi</h3><p>Standardni, sportski i strukturirani, sa logom na čelu.</p></div>
+<div><h3>Izrada dizajna</h3><p>Prilagodimo vaš postojeći logo za štampu ili napravimo novi dizajn od nule.</p></div>
+</div>
+<div class="promo">
+<div><h3>Reklamni materijal</h3><p class="lead">Kalendari, upaljači i hemijske olovke sa logom vaše firme.</p></div>
+<a class="btn alt" href="mailto:sitovin@mts.rs?subject=Upit%20za%20reklamni%20materijal">Pitajte za ponudu</a>
+</div>
+<div class="items three">
+<div><h3>Kalendari</h3><p>Sa logom i podacima vaše firme, kao poklon klijentima i saradnicima za novu godinu.</p></div>
+<div><h3>Upaljači</h3><p>Sa logom ili natpisom – mali reklamni poklon koji se koristi svaki dan.</p></div>
+<div><h3>Hemijske olovke</h3><p>Sa logom firme, za kancelariju, sajmove, škole i poklone.</p></div>
+</div>
+</div>
+</section>
+
+<section class="work" id="radovi">
+<div class="wrap">
+<h2>Naši radovi</h2>
+<p class="lead">Dresovi za klubove, majice za škole i firme – nekoliko poslova iz radionice. Kliknite na sliku da je vidite u punoj veličini.</p>
+<div class="gal">
+<button type="button" class="tall" data-i="0"><img src="img/1.jpg" width="710" height="623" decoding="async" alt="Crveni dečji dres sa belim natpisom Sitoštampa SitoVIN na majici i šortsu" loading="lazy"><span>Dres sa našim znakom – bela sitoštampa na crvenom</span></button>
+<button type="button" class="tall" data-i="1"><img src="img/2.jpg" width="503" height="744" decoding="async" alt="Bela polo majica sa natpisom Volim Brus u crvenoj i zlatnoj boji, logo na grudima i natpis Brus na kragni" loading="lazy"><span>Polo majica „Volim Brus” – dve boje, logo na grudima i natpis na kragni</span></button>
+<button type="button" class="wide" data-i="2"><img src="img/9.jpg" width="1158" height="765" decoding="async" alt="Dvadeset četiri sportska dresa, šorca i majice bez rukava u raznim bojama" loading="lazy" style="object-position:center top"><span>Kompleti dresova u svim bojama</span></button>
+<button type="button" data-i="3"><img src="img/3.jpg" width="487" height="627" decoding="async" alt="Siva polo majica sa ćiriličnim natpisom na grudima i oznakama na rukavima" loading="lazy"><span>Majica za kraj školske godine</span></button>
+<button type="button" data-i="4"><img src="img/4.jpg" width="496" height="663" decoding="async" alt="Leđa sive polo majice sa natpisom i spiskom imena generacije, imena su zamućena" loading="lazy"><span>Leđa iste majice – imena cele generacije</span></button>
+<button type="button" data-i="5"><img src="img/5.jpg" width="470" height="562" decoding="async" alt="Beli fudbalski dres sa brojem 8, grbom i logom sponzora" loading="lazy"><span>Fudbalski dres – broj, grb i sponzor</span></button>
+<button type="button" class="wide" data-i="6"><img src="img/6.jpg" width="1156" height="672" decoding="async" alt="Dvadeset četiri fudbalska dresa sa brojevima, grbovima i imenima sponzora" loading="lazy" style="object-position:center top"><span>Dresovi za fudbalske klubove – brojevi, grbovi, sponzori</span></button>
+<button type="button" data-i="7"><img src="img/7.jpg" width="893" height="628" decoding="async" alt="Bela majica sa logom na traci sušare ispod ventilatora" loading="lazy"><span>Odštampane majice prolaze kroz sušaru</span></button>
+<button type="button" data-i="8"><img src="img/8.jpg" width="901" height="569" decoding="async" alt="Tamnoplave majice sa svetloplavom štampom na traci sušare" loading="lazy"><span>Tamne majice sa svetlom štampom</span></button>
+</div>
+<p class="gal-hint" aria-hidden="true">Prevucite prstom levo za još fotografija <span>→</span></p>
+</div>
+<dialog id="lb" aria-label="Uvećana fotografija">
+<img id="lbimg" alt="">
+<p id="lbcap"></p>
+<div class="row"><button type="button" class="btn alt" id="lbp">← Prethodna</button><button type="button" class="btn alt" id="lbn">Sledeća →</button><button type="button" class="btn" id="lbx">Zatvori</button></div>
+</dialog>
+</section>
+
+<section class="ig" id="instagram">
+<div class="wrap">
+<div>
+<h2>Pratite nas na Instagramu</h2>
+<p class="lead">Pogledajte najnovije radove iz radionice.</p>
+<div class="acts"><a class="btn" id="iglink" href="https://www.instagram.com/sito_vin/" target="_blank" rel="noopener">Otvori @sito_vin na Instagramu</a></div>
+</div>
+<div class="igf"><iframe id="igframe" src="https://www.instagram.com/sito_vin/embed/" title="Instagram nalog SitoVIN – poslednje objave" loading="lazy" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+</div>
+</section>
+
+<section class="how" id="kako">
+<div class="wrap">
+<h2>Kako poručiti</h2>
+<ol>
+<li><h3>Javite se</h3><p>Pozovite <a href="tel:+381642993682">064 2993682</a> ili pišite na <a href="mailto:sitovin@mts.rs">sitovin@mts.rs</a>. Recite šta štampate i koliko komada.</p><a class="btn call" href="tel:+381642993682"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Pozovite 064 2993682</a></li>
+<li><h3>Pošaljite dizajn</h3><p>Pošaljite logo ili ideju. Nemate dizajn? Napravićemo ga.</p></li>
+<li><h3>Dogovor</h3><p>Predložimo tehniku štampe i pošaljemo vam cenu i rok.</p></li>
+<li><h3>Štampa i preuzimanje</h3><p data-k="dostava">Odštampamo i dogovorimo preuzimanje u Brusu ili slanje. [Proverite: šaljete li i poštom?]</p></li>
+</ol>
+</div>
+</section>
+
+<section class="order" id="naruci">
+<div class="wrap">
+<h2>Napravite svoju majicu ili duks</h2>
+<p class="lead">Izaberite proizvod i boju, dodajte svoj logo ili natpis i pošaljite porudžbinu. Pre štampe vam javljamo cenu i rok.</p>
+<form class="f" id="f" novalidate>
+<div class="studio">
+<div class="stage">
+<div class="seg" role="group" aria-label="Strana proizvoda">
+<button type="button" id="vf" aria-pressed="true">Prednja strana</button>
+<button type="button" id="vb" aria-pressed="false">Zadnja strana</button>
+</div>
+<svg id="mock" viewBox="0 0 400 440" tabindex="0" role="img" aria-label="Pregled proizvoda. Strelicama pomerate logo.">
+<defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient></defs>
+<g id="gar"></g>
+<rect id="zone" fill="none" stroke="#c8102e" stroke-width="1.5" stroke-dasharray="6 5" opacity=".7"/>
+<image id="img" preserveAspectRatio="xMidYMid meet" display="none"/>
+<text id="txt" text-anchor="middle" dominant-baseline="middle" font-family="Arial Black,Segoe UI Black,sans-serif" font-weight="900"></text>
+</svg>
+<p class="hint">Logo i natpis prevucite mišem ili prstom. Isprekidana linija je površina za štampu. Pregled je okviran – pre štampe vam šaljemo tačan predlog.</p>
+<div class="row exp">
+<button type="button" class="btn alt" id="xpdf">Preuzmi PDF</button>
+<button type="button" class="btn alt" id="xsvg">Preuzmi za CorelDRAW</button>
+</div>
+<p class="small" id="xinfo">PDF je za pregled i štampu predloga. Fajl za CorelDRAW (SVG) se otvara u CorelDRAW-u preko Fajl → Uvezi: obe strane, logo i natpis su posebni delovi koji se mogu menjati.</p>
+</div>
+
+<div>
+<fieldset>
+<legend>Proizvod</legend>
+<div class="seg">
+<label class="pill"><input type="radio" name="pr" value="tee" checked><span>Majica</span></label>
+<label class="pill"><input type="radio" name="pr" value="hoodie"><span>Duks sa kapuljačom</span></label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Boja</legend>
+<div class="sw" id="sw"></div>
+<p class="cname" id="cname" aria-live="polite"></p>
+<label class="own" for="cc">Druga nijansa: <input type="color" id="cc" value="#c8102e"></label>
+</fieldset>
+
+<fieldset>
+<legend id="sidelbl">Logo ili crtež – prednja strana</legend>
+<input type="file" id="file" class="vh" accept="image/png,image/jpeg,image/svg+xml,image/webp,.pdf,.ai,.eps,.cdr,.psd" aria-describedby="fileinfo">
+<label for="file" class="btn up">Izaberite fajl</label>
+<p class="small" id="fileinfo">PNG, JPG i SVG odmah vidite u pregledu. PDF, AI, EPS, CDR i PSD primamo, ali ih ovde ne možemo prikazati.</p>
+<label class="l" for="sz" style="margin-top:14px">Veličina loga</label>
+<input type="range" id="sz" min="30" max="130" value="90">
+<div class="row" style="margin-top:6px">
+<div class="seg"><button type="button" id="ctr">Centriraj</button><button type="button" id="rm">Ukloni logo</button></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Natpis (npr. ime, broj ili naziv kluba)</legend>
+<input type="text" id="tt" maxlength="30" aria-label="Tekst natpisa">
+<label class="l" for="tf" style="margin-top:10px">Font natpisa</label>
+<select id="tf"></select>
+<div class="row" style="margin-top:10px">
+<label class="own" for="tc" style="margin:0">Boja natpisa <input type="color" id="tc" value="#000000"></label>
+</div>
+<label class="l" for="ts" style="margin-top:10px">Veličina natpisa</label>
+<input type="range" id="ts" min="14" max="80" value="30">
+</fieldset>
+</div>
+</div>
+
+<div class="card">
+<h3>Vaša porudžbina</h3>
+<fieldset style="margin-bottom:10px">
+<legend>Količina po veličinama <span class="req">*</span></legend>
+<div class="sizes" id="sizes"></div>
+<p class="total" id="total" aria-live="polite">Ukupno: 0 kom.</p>
+<p class="err" id="e-q" hidden>Upišite bar jedan komad.</p>
+</fieldset>
+<div class="grid2">
+<div><label class="l" for="nm">Ime i prezime <span class="req">*</span></label><input type="text" id="nm" autocomplete="name" required><p class="err" id="e-nm" hidden>Upišite ime.</p></div>
+<div><label class="l" for="ph">Telefon <span class="req">*</span></label><input type="tel" id="ph" autocomplete="tel" required><p class="err" id="e-ph" hidden>Upišite broj telefona da bismo vas pozvali.</p></div>
+<div><label class="l" for="em">Mejl</label><input type="email" id="em" autocomplete="email"></div>
+<div><label class="l" for="co">Firma, klub ili škola</label><input type="text" id="co" autocomplete="organization"></div>
+<div><label class="l" for="th">Tehnika štampe</label>
+<select id="th"><option>Ne znam – posavetujte me</option><option>Sitoštampa</option><option>DTF štampa</option><option>Flex folija</option></select></div>
+<div><label class="l" for="dl">Do kada vam treba</label><input type="date" id="dl"></div>
+<div class="full"><label class="l" for="nt">Napomena</label><textarea id="nt" rows="3" placeholder="Npr. logo i na rukavu, imena i brojevi za 15 igrača…"></textarea></div>
+</div>
+<div class="acts" style="margin-bottom:0"><button class="btn" type="submit" style="border:0;font:inherit;font-weight:700;cursor:pointer">Pošaljite upit</button></div>
+<div id="status" role="status" tabindex="-1"></div>
+</div>
+</form>
+</div>
+</section>
+
+<section class="about" id="o-nama">
+<div class="wrap">
+<div>
+<h2>Porodična radionica iz Brusa</h2>
+<p data-k="o_nama_1">SitoVIN je osnovan 2006. kao mala porodična firma, da bi lokalnoj zajednici pružio kvalitetnu štampu na tekstilu. Danas štampamo za firme, sportske klubove i kooperante širom Srbije.</p>
+<p data-k="o_nama_2">Svaki posao radimo prema potrebama klijenta – od jedne majice do opreme za ceo tim.</p>
+</div>
+<ol class="years">
+<li><b>2006</b><span>Osnivanje firme u Brusu</span></li>
+<li><b>2010</b><span>Nove tehnike štampe, sve više firmi i sportskih klubova</span></li>
+<li><b>2015</b><span>Nova oprema, uvođenje DTF štampe i flex folije</span></li>
+<li><b>2020</b><span>Saradnja sa kooperantima širom Srbije</span></li>
+</ol>
+</div>
+</section>
+
+<section class="contact" id="kontakt">
+<div class="wrap">
+<div>
+<h2>Pošaljite upit</h2>
+<p class="lead">Najbrže je telefonom. Za ponudu nam napišite šta štampate, koliko komada i do kada vam treba.</p>
+<dl>
+<dt>Telefon</dt><dd><a href="tel:+381642993682">064 2993682</a></dd>
+<dt>Mejl</dt><dd><a href="mailto:sitovin@mts.rs">sitovin@mts.rs</a></dd>
+<dt>Adresa</dt><dd>Bože Jeličića 2, Brus<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Bo%C5%BEe%20Jeli%C4%8Di%C4%87a%202%2C%20Brus">Otvori na mapi</a></dd>
+<dt class="igc">Instagram</dt><dd class="igc"><a class="igh" href="https://www.instagram.com/sito_vin/" target="_blank" rel="noopener">@sito_vin</a></dd>
+<dt>Radno vreme</dt><dd data-k="radno_vreme" style="white-space:pre-line">[radno vreme]</dd>
+</dl>
+<div class="acts"><a class="btn" href="tel:+381642993682">Pozovite</a><a class="btn alt" href="mailto:sitovin@mts.rs?subject=Upit%20za%20%C5%A1tampu">Pišite nam</a></div>
+</div>
+<div class="box">
+<h3>Šta da napišete u upitu</h3>
+<ul>
+<li>Šta štampate: majice, dresove, radna odela, kalendare, upaljače, hemijske…</li>
+<li>Broj komada i veličine</li>
+<li>Gde ide otisak: prsa, leđa, rukav</li>
+<li>Dizajn ili logo u prilogu (ako ga imate)</li>
+<li>Do kada vam treba</li>
+</ul>
+<p style="margin:0">Nema minimalne količine – štampamo i jedan komad.</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+<span>© SitoVIN, Brus · od 2006.<span class="igc"> · <a class="igh" href="https://www.instagram.com/sito_vin/" target="_blank" rel="noopener">@sito_vin</a></span></span>
+<span>Bože Jeličića 2, Brus · <a href="tel:+381642993682">064 2993682</a> · <a href="mailto:sitovin@mts.rs">sitovin@mts.rs</a></span>
+</div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+{
+// Porudžbine idu u Supabase (podešava se u config.js). Dok nije podešeno, šalju se preko mejl programa kupca.
+const CFG = window.SITOVIN || {};
+const SB_URL = (CFG.SUPABASE_URL || "").replace(/\/+$/, ""), SB_KEY = CFG.SUPABASE_KEY || "";
+const SHOP_MAIL = "sitovin@mts.rs";
+
+const COLORS = [["Bela","#ffffff"],["Crna","#000000"],["Siva","#808080"],["Svetla siva","#c0c0c0"],["Tamna siva","#696969"],["Crvena","#ff0000"],["Karmin","#dc143c"],["Orange-crvena","#ff4500"],["Narandžasta","#ffa500"],["Žuta","#ffff00"],["Zelena","#00bb00"],["Forest zelena","#228b22"],["Morska zelena","#20b2aa"],["Tirkizna","#008080"],["Plava","#0000ff"],["Kraljevska plava","#4169e1"],["Ljubičasta","#800080"],["Ružičasta","#ffc0cb"],["Braon","#a52a2a"],["Maroon","#800000"]];
+const SIZES = ["XS","S","M","L","XL","2XL","3XL"];
+const TEE = "M128 44 L170 24 Q200 46 230 24 L272 44 L352 104 L314 154 L290 138 L290 330 L110 330 L110 138 L86 154 L48 104 Z";
+const HOOD = "M152 60 L114 74 Q90 82 82 112 L56 344 L94 350 L114 172 L114 394 L286 394 L286 172 L306 350 L344 344 L318 112 Q310 82 286 74 L248 60 Z";
+const HOOD_RIB = "M114 376 L286 376 M57 330 L95 336 M343 330 L305 336";
+const G = {
+  tee: {name:"Majica", body:TEE, h:350,
+    front:{zone:[135,70,130,190], extra:[["M170 24 Q200 62 230 24","line"]]},
+    back:{zone:[135,60,130,220], extra:[["M170 24 Q200 36 230 24","line"]]}},
+  hoodie: {name:"Duks sa kapuljačom", body:HOOD, h:410,
+    front:{zone:[140,132,120,146], extra:[
+      ["M146 66 Q138 12 200 8 Q262 12 254 66 Z","under"],
+      ["M148 62 Q200 30 252 62 Q250 108 200 120 Q150 108 148 62 Z","fill"],
+      ["M164 64 Q200 44 236 64 Q232 96 200 104 Q168 96 164 64 Z","dark"],
+      ["M190 112 L187 164 M210 112 L213 164","line"],
+      ["M148 290 L252 290 L270 372 L130 372 Z M148 290 L136 340 M252 290 L264 340","line"],
+      [HOOD_RIB,"line"]]},
+    back:{zone:[135,178,130,186], extra:[
+      ["M146 62 Q200 40 254 62 Q264 146 200 166 Q136 146 146 62 Z","fill"],
+      ["M200 50 L200 164","line"],
+      [HOOD_RIB,"line"]]}}
+};
+const SIDE = {front:"prednja strana", back:"zadnja strana"};
+// Fontovi natpisa: [naziv, font-family, debljina]. Samo fontovi koji već postoje na računarima i telefonima.
+const FONTS = [
+  ["Debeli (Arial Black)", '"Arial Black","Segoe UI Black",sans-serif', 900],
+  ["Impact", 'Impact,"Arial Narrow",sans-serif', 400],
+  ["Običan (Arial)", "Arial,Helvetica,sans-serif", 700],
+  ["Verdana", "Verdana,Geneva,sans-serif", 700],
+  ["Trebuchet", '"Trebuchet MS",sans-serif', 700],
+  ["Klasičan (Georgia)", "Georgia,serif", 700],
+  ["Times New Roman", '"Times New Roman",Times,serif', 700],
+  ["Pisaća mašina (Courier)", '"Courier New",Courier,monospace', 700],
+  ["Razigran (Comic Sans)", '"Comic Sans MS","Comic Sans",cursive', 700],
+  ["Rukopis (Segoe Script)", '"Segoe Script","Brush Script MT",cursive', 700]
+];
+const blank = () => ({src:"", file:null, name:"", x:null, y:null, w:90, text:"", tc:"#000000", ts:30, tf:0, tx:null, ty:null});
+const st = {type:"tee", color:"#ffffff", cname:"Bela", side:"front", sides:{front:blank(), back:blank()}};
+const $ = id => document.getElementById(id);
+const svg = $("mock"), img = $("img"), txt = $("txt"), zone = $("zone");
+const cur = () => st.sides[st.side];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+$("sw").innerHTML = COLORS.map(([n, c], i) =>
+  `<label title="${n}"><input type="radio" name="boja" value="${i}"${i ? "" : " checked"} aria-label="${n}"><span style="--c:${c}"></span></label>`).join("");
+$("sizes").innerHTML = SIZES.map(s =>
+  `<label for="q-${s}">${s}<input type="number" id="q-${s}" min="0" max="9999" inputmode="numeric" value=""></label>`).join("");
+
+function draw() {
+  const g = G[st.type], v = g[st.side], z = v.zone, s = cur();
+  const rgb = parseInt(st.color.slice(1), 16), lum = .299 * (rgb >> 16) + .587 * (rgb >> 8 & 255) + .114 * (rgb & 255);
+  const stroke = `stroke="${lum < 70 ? "#fff5" : "#0005"}" stroke-width="2" stroke-linejoin="round"`;
+  let h = "";
+  for (const [d, k] of v.extra) if (k === "under") h += `<path d="${d}" fill="${st.color}" ${stroke}/><path d="${d}" fill="#0002"/>`;
+  h += `<path d="${g.body}" fill="${st.color}" ${stroke}/><path d="${g.body}" fill="url(#sh)"/>`;
+  for (const [d, k] of v.extra) {
+    if (k === "under") continue;
+    if (k === "fill") h +=`<path d="${d}" fill="${st.color}" ${stroke}/><path d="${d}" fill="url(#sh)"/>`;
+    else if (k === "dark") h += `<path d="${d}" fill="#0004" ${stroke}/>`;
+    else h += `<path d="${d}" fill="none" ${stroke}/>`;
+  }
+  $("gar").innerHTML = h; svg.setAttribute("viewBox", "0 0 400 " + g.h);
+  zone.setAttribute("x", z[0]); zone.setAttribute("y", z[1]);
+  zone.setAttribute("width", z[2]); zone.setAttribute("height", z[3]);
+  if (s.x == null) { s.x = z[0] + z[2] / 2; s.y = z[1] + z[3] * .38; }
+  if (s.tx == null) { s.tx = z[0] + z[2] / 2; s.ty = z[1] + z[3] * .85; }
+  s.w = Math.min(s.w, z[2]);
+  if (s.src) {
+    img.setAttribute("href", s.src);
+    img.setAttribute("x", s.x - s.w / 2); img.setAttribute("y", s.y - s.w / 2);
+    img.setAttribute("width", s.w); img.setAttribute("height", s.w);
+    img.removeAttribute("display");
+  } else img.setAttribute("display", "none");
+  txt.textContent = s.text;
+  txt.setAttribute("x", s.tx); txt.setAttribute("y", s.ty);
+  txt.setAttribute("font-size", s.ts); txt.setAttribute("fill", s.tc);
+  txt.setAttribute("font-family", FONTS[s.tf][1]); txt.setAttribute("font-weight", FONTS[s.tf][2]);
+  $("vf").setAttribute("aria-pressed", st.side === "front");
+  $("vb").setAttribute("aria-pressed", st.side === "back");
+  $("sidelbl").textContent = "Logo ili crtež – " + SIDE[st.side];
+  $("cname").textContent = g.name + ", boja: " + st.cname;
+  $("fileinfo").textContent = s.name
+    ? "Priložen fajl: " + s.name + (s.src ? "" : " (pregled za ovaj format nije moguć, ali ćemo ga dobiti uz porudžbinu)")
+    : "PNG, JPG i SVG odmah vidite u pregledu. PDF, AI, EPS, CDR i PSD primamo, ali ih ovde ne možemo prikazati.";
+}
+function syncControls() {
+  const s = cur();
+  $("sz").value = s.w; $("tt").value = s.text; $("tc").value = s.tc; $("ts").value = s.ts; $("tf").value = s.tf;
+}
+function setSide(side) { st.side = side; syncControls(); draw(); }
+
+$("vf").addEventListener("click", () => setSide("front"));
+$("vb").addEventListener("click", () => setSide("back"));
+document.querySelectorAll('input[name=pr]').forEach(r => r.addEventListener("change", () => {
+  st.type = r.value;
+  for (const k in st.sides) Object.assign(st.sides[k], {x:null, y:null, tx:null, ty:null});
+  draw();
+}));
+$("sw").addEventListener("change", e => {
+  const [n, c] = COLORS[+e.target.value]; st.color = c; st.cname = n; draw();
+});
+$("cc").addEventListener("input", e => {
+  st.color = e.target.value; st.cname = "druga nijansa (" + e.target.value + ")";
+  document.querySelectorAll('input[name=boja]').forEach(r => r.checked = false); draw();
+});
+$("file").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  const s = cur();
+  if (f.size > 20 * 1024 * 1024) { $("fileinfo").textContent = "Fajl je veći od 20 MB. Pošaljite ga mejlom na " + SHOP_MAIL + "."; return; }
+  s.file = f; s.name = f.name; s.src = "";
+  if (/^image\/(png|jpeg|svg\+xml|webp|gif)$/.test(f.type)) {
+    const r = new FileReader();
+    r.onload = () => { s.src = r.result; draw(); };
+    r.readAsDataURL(f);
+  }
+  e.target.value = "";
+  draw();
+});
+$("sz").addEventListener("input", e => { cur().w = +e.target.value; draw(); });
+$("tt").addEventListener("input", e => { cur().text = e.target.value; draw(); });
+$("tc").addEventListener("input", e => { cur().tc = e.target.value; draw(); });
+$("ts").addEventListener("input", e => { cur().ts = +e.target.value; draw(); });
+$("tf").innerHTML = FONTS.map(([n, f, w], i) => `<option value="${i}" style="font-family:${f.replace(/"/g, "'")};font-weight:${w}">${n}</option>`).join("");
+$("tf").addEventListener("change", e => { cur().tf = +e.target.value; draw(); });
+$("ctr").addEventListener("click", () => { const s = cur(); s.x = s.y = null; draw(); });
+$("rm").addEventListener("click", () => { Object.assign(cur(), {src:"", file:null, name:""}); draw(); });
+
+// Prevlačenje loga i natpisa
+let drag = null;
+const pt = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+function move(k, x, y) {
+  const s = cur(), z = G[st.type][st.side].zone;
+  x = clamp(x, z[0], z[0] + z[2]); y = clamp(y, z[1], z[1] + z[3]);
+  if (k === "img") { s.x = x; s.y = y; } else { s.tx = x; s.ty = y; }
+  draw();
+}
+svg.addEventListener("pointerdown", e => {
+  const t = e.target.closest("#img,#txt"); if (!t) return;
+  const p = pt(e), s = cur(), k = t.id;
+  drag = {k, dx:(k === "img" ? s.x : s.tx) - p.x, dy:(k === "img" ? s.y : s.ty) - p.y};
+  svg.setPointerCapture(e.pointerId); e.preventDefault();
+});
+svg.addEventListener("pointermove", e => { if (drag) { const p = pt(e); move(drag.k, p.x + drag.dx, p.y + drag.dy); } });
+svg.addEventListener("pointerup", () => drag = null);
+svg.addEventListener("pointercancel", () => drag = null);
+svg.addEventListener("keydown", e => {
+  const d = {ArrowLeft:[-4,0], ArrowRight:[4,0], ArrowUp:[0,-4], ArrowDown:[0,4]}[e.key];
+  if (!d) return; e.preventDefault();
+  const s = cur(); move("img", s.x + d[0], s.y + d[1]);
+});
+
+// Količine
+const qty = () => SIZES.map(s => [s, Math.max(0, parseInt($("q-" + s).value, 10) || 0)]).filter(([, n]) => n);
+const total = () => qty().reduce((a, [, n]) => a + n, 0);
+$("sizes").addEventListener("input", () => { $("total").textContent = "Ukupno: " + total() + " kom."; });
+
+function sideText(k) {
+  const s = st.sides[k], p = [];
+  if (s.name) p.push("logo/fajl: " + s.name);
+  if (s.text) p.push("natpis: \u201E" + s.text + "\u201C, font " + FONTS[s.tf][0] + ", boja " + s.tc);
+  return p.length ? p.join("; ") : "bez štampe";
+}
+function summary() {
+  const v = id => $(id).value.trim();
+  return [
+    "PORUDŽBINA – SitoVIN",
+    "Proizvod: " + G[st.type].name,
+    "Boja: " + st.cname + (st.cname.startsWith("druga") ? "" : " (" + st.color + ")"),
+    "Prednja strana: " + sideText("front"),
+    "Zadnja strana: " + sideText("back"),
+    "Količine: " + qty().map(([s, n]) => s + " × " + n).join(", ") + " – ukupno " + total() + " kom.",
+    "Tehnika: " + v("th"),
+    "Rok: " + (v("dl") ? v("dl").split("-").reverse().join(".") + "." : "nije naveden"),
+    "",
+    "Ime: " + v("nm"),
+    "Telefon: " + v("ph"),
+    "Mejl: " + (v("em") || "–"),
+    "Firma/klub: " + (v("co") || "–"),
+    "Napomena: " + (v("nt") || "–")
+  ].join("\n");
+}
+
+// ---- Izvoz dizajna: SVG za CorelDRAW, PNG pregled i PDF ----
+const NS = 'xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"';
+const hasDesign = k => !!(st.sides[k].src || st.sides[k].text);
+// Delovi jedne strane: crtež proizvoda i ono što se štampa (logo + natpis)
+function sideParts(k) {
+  const old = st.side; st.side = k; draw();
+  const gar = $("gar").innerHTML, s = st.sides[k], f = FONTS[s.tf];
+  let pr = "";
+  if (s.src) pr += `<image id="logo_${k}" x="${(s.x - s.w / 2).toFixed(1)}" y="${(s.y - s.w / 2).toFixed(1)}" width="${s.w}" height="${s.w}" preserveAspectRatio="xMidYMid meet" href="${esc(s.src)}" xlink:href="${esc(s.src)}"/>`;
+  if (s.text) pr += `<text id="natpis_${k}" x="${s.tx.toFixed(1)}" y="${s.ty.toFixed(1)}" dy=".35em" text-anchor="middle" font-family="${esc(f[1].replace(/"/g, "'"))}" font-weight="${f[2]}" font-size="${s.ts}" fill="${s.tc}">${esc(s.text)}</text>`;
+  st.side = old; draw();
+  return {gar, pr};
+}
+const DEFS = () => `<defs>${svg.querySelector("defs").innerHTML}</defs>`;
+function sideSVG(k, scale) {
+  const h = G[st.type].h, p = sideParts(k);
+  return `<svg ${NS} viewBox="0 0 400 ${h}" width="${400 * scale}" height="${h * scale}">${DEFS()}<g>${p.gar}</g><g>${p.pr}</g></svg>`;
+}
+// Jedan SVG sa obe strane, slojevi imenovani da se lako snađete u CorelDRAW-u
+function corelSVG() {
+  const h = G[st.type].h, lab = {front:"PREDNJA STRANA", back:"ZADNJA STRANA"};
+  const body = ["front", "back"].map((k, i) => {
+    const p = sideParts(k);
+    return `<g id="${k === "front" ? "Prednja_strana" : "Zadnja_strana"}" transform="translate(${i * 420} 0)">
+<g id="Proizvod_${k}">${p.gar}</g>
+<g id="Stampa_${k}">${p.pr}</g>
+<text x="200" y="${h + 28}" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#555">${lab[k]}</text>
+</g>`;
+  }).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!-- SitoVIN – dizajn kupca. ${G[st.type].name}, boja: ${esc(st.cname)} (${st.color}) -->
+<svg ${NS} viewBox="0 0 820 ${h + 44}" width="1640" height="${(h + 44) * 2}">
+${DEFS()}
+<rect width="820" height="${h + 44}" fill="#ffffff"/>
+${body}
+</svg>`;
+}
+const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+const svgImg = xml => loadImg("data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml));
+async function mockup(side) {
+  try {
+    const h = G[st.type].h, im = await svgImg(sideSVG(side, 2));
+    const cv = document.createElement("canvas"); cv.width = 800; cv.height = h * 2;
+    const x = cv.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 800, cv.height); x.drawImage(im, 0, 0);
+    return await new Promise(r => cv.toBlob(r, "image/png"));
+  } catch { return null; }
+}
+// A4 strana sa obe strane proizvoda i podacima, kao JPEG unutar PDF-a
+async function pdfBlob() {
+  const W = 1240, H = 1754, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const x = cv.getContext("2d"), gh = G[st.type].h;
+  x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#c8102e"; x.fillRect(0, 0, W, 130);
+  x.fillStyle = "#fff"; x.font = "900 54px 'Arial Black',Arial,sans-serif"; x.fillText("SitoVIN", 60, 86);
+  x.font = "700 30px Arial,sans-serif"; x.textAlign = "right"; x.fillText("Predlog dizajna", W - 60, 80); x.textAlign = "left";
+  x.fillStyle = "#1f2226"; x.font = "700 38px Arial,sans-serif";
+  x.fillText(G[st.type].name + " · boja: " + st.cname, 60, 205);
+  x.fillStyle = "#4b4f56"; x.font = "26px Arial,sans-serif";
+  x.fillText("Napravljeno " + new Date().toLocaleDateString("sr-Latn-RS") + " na sajtu SitoVIN · boja " + st.color, 60, 248);
+  const bw = 540, bh = Math.round(bw * gh / 400), top = 290;
+  const lab = {front:"Prednja strana", back:"Zadnja strana"};
+  for (const [i, k] of ["front", "back"].entries()) {
+    const bx = 60 + i * 580, s = st.sides[k];
+    x.fillStyle = "#f4f4f5"; x.fillRect(bx, top, bw, bh + 20);
+    x.drawImage(await svgImg(sideSVG(k, 3)), bx, top + 10, bw, bh);
+    let y = top + bh + 80;
+    x.fillStyle = "#1f2226"; x.font = "700 30px Arial,sans-serif"; x.fillText(lab[k], bx, y);
+    x.font = "24px Arial,sans-serif"; x.fillStyle = "#4b4f56";
+    const lines = [];
+    if (s.text) lines.push("Natpis: \u201E" + s.text + "\u201C", "Font: " + FONTS[s.tf][0], "Boja natpisa: " + s.tc);
+    if (s.name) lines.push("Logo: " + (s.name.length > 34 ? s.name.slice(0, 31) + "…" : s.name));
+    if (!lines.length) lines.push("Bez štampe");
+    for (const l of lines) { y += 40; x.fillText(l, bx, y); }
+  }
+  x.fillStyle = "#4b4f56"; x.font = "22px Arial,sans-serif";
+  x.fillText("Pregled je okviran. Boje na ekranu i u štampi mogu malo da se razlikuju; pre štampe šaljemo tačan predlog.", 60, H - 110);
+  x.fillStyle = "#1f2226"; x.font = "700 24px Arial,sans-serif";
+  x.fillText("SitoVIN · Bože Jeličića 2, Brus · 064 2993682 · sitovin@mts.rs", 60, H - 66);
+  const jpg = new Uint8Array(await (await new Promise(r => cv.toBlob(r, "image/jpeg", .92))).arrayBuffer());
+  // Najjednostavniji PDF: jedna A4 strana sa slikom
+  const enc = new TextEncoder(), parts = [], off = [];
+  let len = 0;
+  const add = b => { b = typeof b === "string" ? enc.encode(b) : b; parts.push(b); len += b.length; };
+  const obj = (n, ...body) => { off[n] = len; add(n + " 0 obj\n"); body.forEach(add); add("\nendobj\n"); };
+  const draw0 = "q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+  add("%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n");
+  obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  obj(3, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>");
+  obj(4, `<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`, jpg, "\nendstream");
+  obj(5, `<< /Length ${draw0.length} >>\nstream\n${draw0}\nendstream`);
+  const xref = len;
+  add("xref\n0 6\n0000000000 65535 f \n" + off.slice(1).map(o => String(o).padStart(10, "0") + " 00000 n \n").join(""));
+  add(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parts, {type:"application/pdf"});
+}
+async function save(blob, name) {
+  // U pregledu na claude.ai preuzimanje ide preko platforme; na pravom sajtu običnim linkom.
+  const dl = window.claude && typeof window.claude.use === "function" ? await window.claude.use("downloads") : null;
+  if (dl) { await dl.save({filename:name, data:blob}); return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+const fileBase = () => "SitoVIN-" + (st.type === "tee" ? "majica" : "duks") + "-dizajn";
+async function exportBtn(btn, make, name) {
+  if (!hasDesign("front") && !hasDesign("back")) { $("xinfo").textContent = "Prvo dodajte logo ili natpis, pa preuzmite dizajn."; return; }
+  const t = btn.textContent; btn.disabled = true; btn.textContent = "Pravim fajl…";
+  try { await save(await make(), name); $("xinfo").textContent = "Preuzeto: " + name; }
+  catch (er) {
+    if (er && er.code === "declined") $("xinfo").textContent = "Preuzimanje je otkazano.";
+    else if (er && er.code === "rate_limited") $("xinfo").textContent = "Sačekajte trenutak pa probajte ponovo.";
+    else $("xinfo").textContent = "Pravljenje fajla nije uspelo u ovom pregledaču. Probajte u Chrome-u ili pošaljite porudžbinu – fajl ćemo napraviti mi."; }
+  btn.disabled = false; btn.textContent = t;
+}
+$("xpdf").addEventListener("click", e => exportBtn(e.currentTarget, pdfBlob, fileBase() + ".pdf"));
+$("xsvg").addEventListener("click", e => exportBtn(e.currentTarget, async () => new Blob([corelSVG()], {type:"image/svg+xml"}), fileBase() + ".svg"));
+
+const status = $("status");
+function showStatus(html) { status.innerHTML = html; status.focus(); }
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const bad = [];
+  const chk = (id, ok) => { $("e-" + id).hidden = ok; if (!ok) bad.push(id); };
+  chk("q", total() > 0);
+  chk("nm", $("nm").value.trim() !== "");
+  chk("ph", $("ph").value.replace(/\D/g, "").length >= 6);
+  if (bad.length) { (bad[0] === "q" ? $("q-M") : $(bad[0])).focus(); return; }
+
+  const sum = summary();
+  if (!(SB_URL && SB_KEY)) {
+    const files = ["front", "back"].map(k => st.sides[k].name).filter(Boolean);
+    const mail = "mailto:" + SHOP_MAIL + "?subject=" + encodeURIComponent("Porudžbina – " + $("nm").value.trim()) + "&body=" + encodeURIComponent(sum);
+    showStatus(`<h3>Još jedan korak – porudžbina nije poslata</h3>
+      <p>Kliknite „Otvori mejl”: otvoriće se poruka sa svim podacima.${files.length ? " U mejl priložite svoj fajl: <b>" + esc(files.join(", ")) + "</b>." : ""} Dugmetom „Preuzmi PDF” iznad pregleda sačuvajte dizajn i priložite i njega. Ako se mejl ne otvori, kopirajte tekst i pošaljite ga na ${SHOP_MAIL} ili nas pozovite na 064 2993682.</p>
+      <div class="row"><a class="btn" href="${mail}">Otvori mejl</a><button type="button" class="btn alt" id="cp" style="font:inherit;font-weight:700;cursor:pointer;background:none;border:0">Kopiraj tekst</button></div>
+      <pre>${esc(sum)}</pre>`);
+    $("cp").addEventListener("click", async ev => {
+      try { await navigator.clipboard.writeText(sum); ev.target.textContent = "Kopirano"; }
+      catch { ev.target.textContent = "Označite tekst ispod i kopirajte ga"; }
+    });
+    return;
+  }
+
+  const sendBtn = e.submitter || $("f").querySelector("[type=submit]");
+  sendBtn.disabled = true;
+  showStatus("<p>Šaljemo porudžbinu…</p>");
+  const auth = {apikey:SB_KEY, ...(SB_KEY.startsWith("eyJ") ? {Authorization:"Bearer " + SB_KEY} : {})};
+  const id = crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+  const put = async (path, body, type) => {
+    const r = await fetch(SB_URL + "/storage/v1/object/porudzbine/" + path, {method:"POST", headers:{...auth, "Content-Type":type || "application/octet-stream"}, body});
+    if (!r.ok) throw new Error("fajl " + r.status);
+    return path;
+  };
+  try {
+    const fajlovi = {}, dizajn = {};
+    for (const k of ["front", "back"]) {
+      const s = st.sides[k];
+      if (s.file) fajlovi[k] = await put(id + "/" + k + "-" + s.file.name.replace(/[^\w.\-]+/g, "_").slice(-80), s.file, s.file.type);
+      if (s.src || s.text) { const b = await mockup(k); if (b) fajlovi["pregled_" + k] = await put(id + "/pregled-" + k + ".png", b, "image/png"); }
+      if (s.name || s.text) dizajn[k] = {name:s.name || "", text:s.text, tc:s.tc, ts:s.ts, font:FONTS[s.tf][0], ff:FONTS[s.tf][1]};
+    }
+    if (hasDesign("front") || hasDesign("back")) {
+      fajlovi.svg = await put(id + "/dizajn-corel.svg", new Blob([corelSVG()], {type:"image/svg+xml"}), "image/svg+xml");
+      try { fajlovi.pdf = await put(id + "/predlog.pdf", await pdfBlob(), "application/pdf"); } catch {}
+    }
+    const v = id2 => $(id2).value.trim();
+    const row = {
+      id, proizvod:G[st.type].name, boja:st.cname, boja_hex:st.color,
+      kolicine:Object.fromEntries(qty()), ukupno:total(), tehnika:v("th"), rok:v("dl") || null,
+      ime:v("nm"), telefon:v("ph"), email:v("em") || null, firma:v("co") || null, napomena:v("nt") || null,
+      dizajn, fajlovi
+    };
+    const r = await fetch(SB_URL + "/rest/v1/porudzbine", {method:"POST", headers:{...auth, "Content-Type":"application/json", Prefer:"return=minimal"}, body:JSON.stringify(row)});
+    if (!r.ok) throw new Error("porudžbina " + r.status);
+    showStatus("<h3>Porudžbina je poslata. Hvala!</h3><p>Javićemo vam se sa cenom i rokom. Za hitna pitanja pozovite 064 2993682.</p>");
+    $("f").reset(); st.sides = {front:blank(), back:blank()}; st.color = "#ffffff"; st.cname = "Bela"; st.type = "tee";
+    $("total").textContent = "Ukupno: 0 kom."; syncControls(); draw();
+  } catch {
+    showStatus(`<h3>Slanje nije uspelo</h3><p>Pokušajte ponovo ili nas pozovite na <a href="tel:+381642993682">064 2993682</a>. Podaci porudžbine:</p><pre>${esc(sum)}</pre>`);
+  }
+  sendBtn.disabled = false;
+});
+
+syncControls(); draw();
+
+// Animacije pri skrolovanju
+const groups = [".hero .wrap > div > *", ".art", "section h2", "section .lead", ".tech article", ".items > div", ".gal button", ".how li", ".about p", ".years li", ".studio > *", ".card", ".contact .wrap > *"];
+for (const sel of groups) document.querySelectorAll(sel).forEach((el, i) => {
+  if (el.classList.contains("rv")) return;
+  el.classList.add("rv"); el.style.setProperty("--d", Math.min(i, 6) * .09 + "s");
+});
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; t.classList.add("in"); io.unobserve(t); setTimeout(() => t.classList.remove("rv", "in"), 2400); } }), {rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+} else document.querySelectorAll(".rv").forEach(el => el.classList.add("in"));
+const hdr = document.querySelector("header");
+addEventListener("scroll", () => hdr.classList.toggle("up2", scrollY > 10), {passive:true});
+
+// Svetla / tamna tema
+const root = document.documentElement, dq = matchMedia("(prefers-color-scheme: dark)");
+const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : dq.matches;
+function showTheme() {
+  const d = isDark();
+  root.classList.toggle("dark-on", d);
+  $("thm").setAttribute("aria-label", d ? "Uključi svetlu temu" : "Uključi tamnu temu");
+}
+$("thm").addEventListener("click", () => {
+  const t = isDark() ? "light" : "dark";
+  root.dataset.theme = t;
+  try { localStorage.setItem("sitovin-tema", t); } catch {}
+  showTheme();
+});
+dq.addEventListener("change", showTheme);
+new MutationObserver(showTheme).observe(root, {attributes:true, attributeFilter:["data-theme"]});
+showTheme();
+
+// Galerija
+const galEl = document.querySelector(".gal"), lb = $("lb");
+const tiles = () => [...galEl.querySelectorAll("button")];
+let li = 0;
+function showPic(i) {
+  const t = tiles(); li = (i + t.length) % t.length;
+  const im = t[li].querySelector("img"), sp = t[li].querySelector("span");
+  $("lbimg").src = im.src; $("lbimg").alt = im.alt;
+  $("lbcap").textContent = sp ? sp.textContent : "";
+}
+galEl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { showPic(tiles().indexOf(b)); lb.showModal(); } });
+// Na telefonu: prevlačenje prstom levo/desno menja uvećanu sliku
+let sx = null, sy = 0;
+lb.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+lb.addEventListener("touchend", e => {
+  if (sx == null) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) showPic(li + (dx < 0 ? 1 : -1));
+}, {passive:true});
+// Animacija na vrhu stoji dok se ne vidi – štedi bateriju na telefonu
+const hero = document.querySelector(".hero");
+if (hero && "IntersectionObserver" in window) new IntersectionObserver(([en]) => hero.classList.toggle("off", !en.isIntersecting)).observe(hero);
+
+// Instagram: korisničko ime ili link sa admin stranice → prikaz profila sa poslednjim objavama
+function igName(v) {
+  const m = String(v || "").trim().replace(/^@/, "").match(/^(?:https?:\/\/)?(?:www\.)?(?:instagram\.com\/)?([A-Za-z0-9._]{1,30})\/?(?:[?#].*)?$/);
+  return m && !/^(p|reel|reels|explore|stories|accounts)$/i.test(m[1]) ? m[1] : "";
+}
+function showInstagram(v) {
+  const u = igName(v);
+  if (!u) { $("instagram").hidden = true; $("igframe").removeAttribute("src"); document.querySelectorAll(".igc").forEach(el => el.hidden = true); return; }
+  const url = "https://www.instagram.com/" + u + "/";
+  if ($("igframe").getAttribute("src") !== url + "embed/") $("igframe").src = url + "embed/";
+  $("iglink").href = url; $("iglink").textContent = "Otvori @" + u + " na Instagramu";
+  document.querySelectorAll(".igh").forEach(a => { a.href = url; a.textContent = "@" + u; });
+  document.querySelectorAll(".igc").forEach(el => el.hidden = false);
+  $("instagram").hidden = false;
+}
+
+// Tekstovi i galerija koje vlasnik menja na admin stranici (ako je baza podešena)
+if (SB_URL && SB_KEY) (async () => {
+  const h = {apikey:SB_KEY, ...(SB_KEY.startsWith("eyJ") ? {Authorization:"Bearer " + SB_KEY} : {})};
+  const get = p => fetch(SB_URL + "/rest/v1/" + p, {headers:h}).then(r => r.ok ? r.json() : []).catch(() => []);
+  const [t, g] = await Promise.all([get("sajt?select=kljuc,vrednost"), get("galerija?select=src,opis,alt,velicina&order=redosled.asc,created_at.asc")]);
+  for (const {kljuc, vrednost} of Array.isArray(t) ? t : []) {
+    const v = String(vrednost || "").trim();
+    if (kljuc === "obavestenje") { $("obav").textContent = v; $("obav").hidden = !v; continue; }
+    if (kljuc === "instagram") { showInstagram(v); continue; }   // prazno = sakrij Instagram
+    if (v && /^[a-z_0-9]+$/.test(kljuc)) document.querySelectorAll(`[data-k="${kljuc}"]`).forEach(el => el.textContent = v);
+  }
+  const pic = s => /^img\/[\w.\-]+$/.test(s) ? s : /^[\w.\-\/]+$/.test(s) ? SB_URL + "/storage/v1/object/public/galerija/" + s : "";
+  const rows = (Array.isArray(g) ? g : []).filter(x => pic(x.src));
+  if (rows.length) galEl.innerHTML = rows.map(x => {
+    const cls = x.velicina === "tall" || x.velicina === "wide" ? ` class="${x.velicina}"` : "";
+    return `<button type="button"${cls}><img src="${esc(pic(x.src))}" alt="${esc(x.alt || x.opis || "Fotografija rada")}" loading="lazy"${x.velicina === "wide" ? ' style="object-position:center top"' : ""}>${x.opis ? `<span>${esc(x.opis)}</span>` : ""}</button>`;
+  }).join("");
+})();
+$("lbp").addEventListener("click", () => showPic(li - 1));
+$("lbn").addEventListener("click", () => showPic(li + 1));
+$("lbx").addEventListener("click", () => lb.close());
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") showPic(li - 1); if (e.key === "ArrowRight") showPic(li + 1); });
+}
+</script>
+
+</body>
+</html>
