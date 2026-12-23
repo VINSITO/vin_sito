@@ -242,6 +242,7 @@ function sample() {
     {id:"p1", created_at:d(2), status:"nova", proizvod:"Majica", boja:"Crvena", boja_hex:"#ff0000", kolicine:{M:6, L:8, XL:4}, ukupno:18, tehnika:"Sitoštampa", rok:day(5), ime:"Primer – Petar P.", telefon:"060 000 0001", email:"", firma:"FK Primer", napomena:"Grb na prsima, brojevi na leđima.", dizajn:{front:{text:"FK PRIMER", tc:"#ffffff", name:"grb.png"}, back:{text:"10", tc:"#ffffff"}}, fajlovi:{}, interna_napomena:""},
     {id:"p2", created_at:d(20), status:"nova", proizvod:"Duks sa kapuljačom", boja:"Crna", boja_hex:"#000000", kolicine:{S:2, M:3}, ukupno:5, tehnika:"Ne znam – posavetujte me", rok:null, ime:"Primer – Jelena J.", telefon:"060 000 0002", email:"primer@example.com", firma:"", napomena:"", dizajn:{front:{text:"OŠ PRIMER", tc:"#ffffff"}}, fajlovi:{}, interna_napomena:""},
     {id:"p3", created_at:d(50), status:"u_izradi", proizvod:"Majica", boja:"Bela", boja_hex:"#ffffff", kolicine:{L:40, XL:20}, ukupno:60, tehnika:"Sitoštampa", rok:day(1), ime:"Primer – Firma d.o.o.", telefon:"060 000 0003", email:"", firma:"Firma Primer", napomena:"Logo u dve boje.", dizajn:{front:{text:"FIRMA", tc:"#c8102e"}}, fajlovi:{}, interna_napomena:"Sito spremno, štampa u sredu."},
+    {id:"p5", created_at:d(60), status:"nova", proizvod:"Paket za klub", boja:null, boja_hex:null, kolicine:{}, ukupno:20, tehnika:null, rok:day(14), ime:"Primer – Marko M.", telefon:"060 000 0005", email:"", firma:"", napomena:"Dresovi i trenerke za ceo tim.", dizajn:{}, fajlovi:{}, interna_napomena:""},
     {id:"p4", created_at:d(130), status:"gotova", proizvod:"Majica", boja:"Kraljevska plava", boja_hex:"#4169e1", kolicine:{M:1}, ukupno:1, tehnika:"Flex folija", rok:day(-1), ime:"Primer – Ana A.", telefon:"060 000 0004", email:"", firma:"", napomena:"", dizajn:{back:{text:"ANA 7", tc:"#ffffff"}}, fajlovi:{}, interna_napomena:""}
   ];
 }
@@ -272,7 +273,7 @@ function renderList() {
   $("list").innerHTML = rows.length ? rows.map(o => `<li><button type="button" data-id="${esc(o.id)}" style="--c:${ST[o.status].c}" aria-current="${sel === o.id}">
     <span class="nm">${esc(o.ime)}${o.firma ? " · " + esc(o.firma) : ""}</span>
     <span class="bdg" style="--c:${ST[o.status].c}">${ST[o.status].t}</span>
-    <span class="mt">${esc(o.proizvod)} · <span class="sw" style="background:${hex(o.boja_hex)}"></span>${esc(o.boja)} · ${o.ukupno} kom.</span>
+    <span class="mt">${esc(o.proizvod)} · ${o.boja ? `<span class="sw" style="background:${hex(o.boja_hex)}"></span>${esc(o.boja)} · ` : ""}${o.ukupno} kom.</span>
     <span class="mt">${fmtDate(o.created_at)} ${due(o) ? "· " + due(o) : ""}</span></button></li>`).join("")
     : `<li class="empty">${orders.length ? "Nema porudžbina za ovaj filter." : "Još nema porudžbina."}</li>`;
 }
@@ -293,7 +294,7 @@ function sideBox(o, k, label) {
   const d = (o.dizajn || {})[k], f = o.fajlovi || {};
   if (!d && !f[k] && !f["pregled_" + k]) return `<div class="side"><b>${label}</b><p style="color:var(--mut)">Bez štampe</p></div>`;
   return `<div class="side"><b>${label}</b>
-    <div data-prev="${esc(f["pregled_" + k] || "")}" style="margin-top:8px">${mini(o, d, k)}</div>
+    ${o.boja ? `<div data-prev="${esc(f["pregled_" + k] || "")}" style="margin-top:8px">${mini(o, d, k)}</div>` : ""}
     ${d && d.text ? `<p>Natpis: <b>${esc(d.text)}</b> <span class="sw" style="background:${hex(d.tc)};margin-left:6px"></span>${d.font ? `<br>Font: ${esc(d.font)}` : ""}</p>` : ""}
     ${d && d.name ? `<p>Fajl kupca: <b>${esc(d.name)}</b></p>` : ""}
     ${f[k] ? `<p><button type="button" class="btn alt" data-dl="${esc(f[k])}" data-nm="${esc((d && d.name) || "fajl")}">Preuzmi fajl kupca</button></p>` : ""}</div>`;
@@ -317,17 +318,19 @@ function renderDet() {
     <h3>Porudžbina</h3>
     <dl>
       <dt>Proizvod</dt><dd>${esc(o.proizvod)}</dd>
-      <dt>Boja</dt><dd><span class="sw" style="background:${hex(o.boja_hex)}"></span>${esc(o.boja)}</dd>
+      ${o.boja ? `<dt>Boja</dt><dd><span class="sw" style="background:${hex(o.boja_hex)}"></span>${esc(o.boja)}</dd>` : ""}
       <dt>Količine</dt><dd><div class="chips">${SIZES.filter(s => o.kolicine && o.kolicine[s]).map(s => `<span>${s} × ${+o.kolicine[s]}</span>`).join("")}</div><div style="margin-top:4px">ukupno ${o.ukupno} kom.</div></dd>
       <dt>Tehnika</dt><dd>${esc(o.tehnika || "–")}</dd>
+      ${o.okvirna_cena ? `<dt>Okvirna cena</dt><dd>${esc(o.okvirna_cena)}<div style="color:var(--mut);font-weight:400;font-size:14px">Ovo je kupac video na sajtu.</div></dd>` : ""}
       <dt>Rok</dt><dd>${o.rok ? fmtDay(o.rok) + " " + (due(o).includes("late") ? due(o) : "") : "nije naveden"}</dd>
       <dt>Telefon</dt><dd>${esc(o.telefon)}</dd>
       <dt>Mejl</dt><dd>${o.email ? esc(o.email) : "–"}</dd>
     </dl>
     ${o.napomena ? `<h3>Napomena kupca</h3><p style="margin:0;white-space:pre-wrap">${esc(o.napomena)}</p>` : ""}
     <h3>Dizajn</h3>
-    <div class="sides">${sideBox(o, "front", "Prednja strana")}${sideBox(o, "back", "Zadnja strana")}</div>
-    <p style="color:var(--mut);font-size:14px">Ako je kupac poslao sliku, prikazan je njegov pregled. Inače je ovo okvirni crtež sa bojom i natpisom.</p>
+    ${o.boja ? `<div class="sides">${sideBox(o, "front", "Prednja strana")}${sideBox(o, "back", "Zadnja strana")}</div>
+    <p style="color:var(--mut);font-size:14px">Ako je kupac poslao sliku, prikazan je njegov pregled. Inače je ovo okvirni crtež sa bojom i natpisom.</p>`
+    : (o.fajlovi || {}).front ? `<div class="sides">${sideBox(o, "front", "Fajl uz brzi upit")}</div>` : `<p style="color:var(--mut);margin:0">Brzi upit, bez fajla i bez dizajna.</p>`}
     ${(o.fajlovi || {}).pdf || (o.fajlovi || {}).svg || demo ? `<div class="row">${(o.fajlovi || {}).pdf || demo ? `<button type="button" class="btn alt" data-dl="${esc((o.fajlovi || {}).pdf || "x")}" data-nm="SitoVIN-predlog.pdf">Preuzmi PDF</button>` : ""}${(o.fajlovi || {}).svg || demo ? `<button type="button" class="btn alt" data-dl="${esc((o.fajlovi || {}).svg || "x")}" data-nm="SitoVIN-dizajn-corel.svg">Preuzmi za CorelDRAW (SVG)</button>` : ""}</div>` : ""}
     <label for="int">Interna napomena (vidite samo vi)</label>
     <textarea id="int" rows="3">${esc(o.interna_napomena || "")}</textarea>
@@ -399,7 +402,7 @@ $("det").addEventListener("click", async e => {
     catch (e) { toast("Brisanje nije uspelo: " + e.message); }
   });
   if (t.id === "cp") {
-    const txt = [o.ime + (o.firma ? " (" + o.firma + ")" : ""), "Tel: " + o.telefon, o.email ? "Mejl: " + o.email : "", o.proizvod + ", " + o.boja, "Količine: " + qtyText(o.kolicine) + " – ukupno " + o.ukupno, "Tehnika: " + (o.tehnika || "–"), o.rok ? "Rok: " + fmtDay(o.rok) : "", o.napomena ? "Napomena: " + o.napomena : ""].filter(Boolean).join("\n");
+    const txt = [o.ime + (o.firma ? " (" + o.firma + ")" : ""), "Tel: " + o.telefon, o.email ? "Mejl: " + o.email : "", o.proizvod + (o.boja ? ", " + o.boja : ""), "Količine: " + (qtyText(o.kolicine) ? qtyText(o.kolicine) + " – " : "") + "ukupno " + o.ukupno, o.okvirna_cena ? "Okvirna cena na sajtu: " + o.okvirna_cena : "", "Tehnika: " + (o.tehnika || "–"), o.rok ? "Rok: " + fmtDay(o.rok) : "", o.napomena ? "Napomena: " + o.napomena : ""].filter(Boolean).join("\n");
     try { await navigator.clipboard.writeText(txt); toast("Podaci kopirani"); } catch { toast("Kopiranje nije uspelo"); }
   }
   if (t.dataset.dl) {
@@ -419,8 +422,8 @@ const FIELDS = [
   ["obavestenje", "Obaveštenje na vrhu sajta", "", "Npr. „Od 31. 12. do 3. 1. ne radimo.” Prazno = obaveštenje se ne prikazuje.", 200, 2],
   ["hero_naslov", "Glavni naslov", "Štampa na majicama, radnim odelima i dresovima – iz Brusa", "", 120, 2],
   ["hero_tekst", "Tekst ispod glavnog naslova", "Porodična radionica SitoVIN od 2006. godine štampa logo, natpise, imena i brojeve za firme, klubove i škole. Sitoštampa, DTF štampa i flex folija, a dizajn možemo i da napravimo umesto vas.", "", 500, 4],
-  ["radno_vreme", "Radno vreme", "", "Npr. Ponedeljak–petak 8–16 h, subota 8–13 h. Svaki red se prikazuje u novom redu.", 200, 2],
-  ["dostava", "Korak „Štampa i preuzimanje”", "Odštampamo i dogovorimo preuzimanje u Brusu ili slanje. [Proverite: šaljete li i poštom?]", "Napišite da li šaljete poštom ili kurirskom službom.", 300, 3],
+  ["radno_vreme", "Radno vreme", "", "Npr. Ponedeljak–petak 8–16 h, subota 8–13 h. Svaki red se prikazuje u novom redu. Prazno = radno vreme se ne prikazuje.", 200, 2],
+  ["dostava", "Korak „Štampa i preuzimanje”", "Odštampamo i dogovorimo preuzimanje u Brusu.", "Napišite da li šaljete poštom ili kurirskom službom.", 300, 3],
   ["o_nama_1", "O nama – prvi pasus", "SitoVIN je osnovan 2006. kao mala porodična firma, da bi lokalnoj zajednici pružio kvalitetnu štampu na tekstilu. Danas štampamo za firme, sportske klubove i kooperante širom Srbije.", "", 800, 4],
   ["o_nama_2", "O nama – drugi pasus", "Svaki posao radimo prema potrebama klijenta – od jedne majice do opreme za ceo tim.", "", 800, 3]
 ];
